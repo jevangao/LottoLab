@@ -80,7 +80,7 @@ def main() -> None:
         unpop = score_unpopular(lot, draws[-1]["main"], draws[-1]["back"], draws[-2]["main"])
         assert 5 <= unpop["score"] <= 99
 
-        # 5. v3.2 预算自适应方案 (10 / 20 / 40 元档) + 几何图案防撞检测
+        # 5. v4.1 预算自适应方案 (10 / 20 / 40 元档) + 严格零重叠互斥极限校验
         for budget, exp_n in ((10, 5), (20, 10), (40, 20)):
             plan = build_budget_plan(
                 lot, budget, evo["main_probs"], evo["back_probs"], evo["pool_main"], evo["pool_back"], draws[-1]["main"]
@@ -88,6 +88,9 @@ def main() -> None:
             assert plan["ticket_count"] == exp_n, f"{lot} budget={budget} expected {exp_n} tickets, got {plan['ticket_count']}"
             assert plan["cost"] == budget
             assert len(plan["copy_text"].splitlines()) == exp_n
+            if budget == 10:
+                exp_uniq_m = 5 * cfg.main_count
+                assert plan["uniq_main"] == exp_uniq_m, f"{lot} ¥10 SA-disjoint expected {exp_uniq_m} unique main balls, got {plan['uniq_main']}"
 
         # 6. v3.2 竖列/斜线热门图案扣分校验
         diag_nums = [1, 8, 15, 22, 29, 30] if lot == "ssq" else [1, 7, 13, 19, 25]

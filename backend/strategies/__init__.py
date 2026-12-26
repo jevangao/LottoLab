@@ -195,6 +195,105 @@ def select_orthogonal_portfolio(
     return list(zip(selected_main, selected_back))
 
 
+def select_sa_disjoint_portfolio(
+    cfg: LotteryConfig,
+    mp: np.ndarray,
+    bp: np.ndarray,
+    n_tickets: int,
+    rng: np.random.Generator,
+    steps: int = 240,
+    unpopular_boost: float = 1.0,
+    latest_main: Optional[List[int]] = None,
+) -> List[Tuple[List[int], List[int]]]:
+    """
+    v4.1 严格零重叠互斥 + 模拟退火 2-opt 防撞组合优化器：
+      - 当 n_tickets <= main_max // main_count（如双色球 5 注 = 30/33 红、大乐透 5 注 = 25/35 前）时，
+        每注主区完全零重叠（达到物理覆盖极限，显著提升 P(>=3 主球) 并降低中奖期率方差）；
+      - 后区保持最优互异分散（SSQ Top-5 蓝球 / DLT Disjoint Top-10 对）；
+      - 在零重叠结构上通过模拟退火执行跨注 2-opt 球号交换与未使用球置换，最大化博弈防撞号分！
+    """
+    m_order = (np.argsort(-mp) + 1).tolist()
+    b_order = (np.argsort(-bp) + 1).tolist()
+    max_disjoint_tickets = max(1, cfg.main_max // cfg.main_count)
+
+    # 若请求注数超过单轮最大互斥注数（如 ¥20 档 10 注），按轮次分组做严格互斥，后区顺延轮转覆盖
+    if n_tickets > max_disjoint_tickets:
+        all_pairs: List[Tuple[List[int], List[int]]] = []
+        offset_b = 0
+        rem = n_tickets
+        round_idx = 0
+        while rem > 0:
+            chunk = min(rem, max_disjoint_tickets)
+            # 后续轮次轻微扰动主区排序避免和第一轮完全雷同
+            mp_r = mp.copy() if round_idx == 0 else normalize_probs(mp * rng.uniform(0.85, 1.15, size=len(mp)))
+            bp_rot = np.roll(bp, -offset_b) if offset_b else bp
+            chunk_pairs = select_sa_disjoint_portfolio(
+                cfg, mp_r, bp_rot, chunk, rng, steps=max(120, steps // 2),
+                unpopular_boost=unpopular_boost, latest_main=latest_main,
+            )
+            # 还原旋转后的后区编号
+            if offset_b:
+                fixed = []
+                for m, b in chunk_pairs:
+                    b_real = sorted([((x - 1 + offset_b) % cfg.back_max) + 1 for x in b])
+                    fixed.append((m, b_real))
+                chunk_pairs = fixed
+            all_pairs.extend(chunk_pairs)
+            offset_b += chunk * cfg.back_count
+            rem -= chunk
+            round_idx += 1
+        return all_pairs
+
+    # 单轮严格零重叠初始化（按融合概率蛇形发牌，确保每注质量均衡）
+    m_pool = m_order[: n_tickets * cfg.main_count]
+    cur: List[Tuple[List[int], List[int]]] = []
+    for i in range(n_tickets):
+        m = [m_pool[r * n_tickets + (i if r % 2 == 0 else (n_tickets - 1 - i))] for r in range(cfg.main_count)]
+        if cfg.back_count == 1:
+            b = [b_order[i % len(b_order)]]
+        else:
+            b = sorted([b_order[(2 * i) % len(b_order)], b_order[(2 * i + 1) % len(b_order)]])
+        cur.append((sorted(m), b))
+
+    if unpopular_boost <= 1e-4 or steps <= 0:
+        return cur
+
+    def _obj(tks: List[Tuple[List[int], List[int]]]) -> float:
+        return sum(score_unpopular(cfg.code, m, b, latest_main)["score"] for m, b in tks) / len(tks)
+
+    cur_v = _obj(cur)
+    best = [(list(m), list(b)) for m, b in cur]
+    best_v = cur_v
+
+    for s in range(steps):
+        temp = max(0.2, 3.5 * (1.0 - s / steps))
+        nxt = [(list(m), list(b)) for m, b in cur]
+        used_m = {x for m, _ in nxt for x in m}
+        avail_m = [x for x in range(1, cfg.main_max + 1) if x not in used_m]
+
+        if rng.random() < 0.72 or not avail_m:
+            t1, t2 = rng.choice(n_tickets, size=2, replace=False) if n_tickets >= 2 else (0, 0)
+            p1, p2 = int(rng.integers(0, cfg.main_count)), int(rng.integers(0, cfg.main_count))
+            nxt[t1][0][p1], nxt[t2][0][p2] = nxt[t2][0][p2], nxt[t1][0][p1]
+            nxt[t1][0].sort()
+            nxt[t2][0].sort()
+        else:
+            t1 = int(rng.integers(0, n_tickets))
+            p1 = int(rng.integers(0, cfg.main_count))
+            high_avail = [x for x in avail_m if x > 31]
+            pick = int(rng.choice(high_avail if (high_avail and rng.random() < 0.7) else avail_m))
+            nxt[t1][0][p1] = pick
+            nxt[t1][0].sort()
+
+        nv = _obj(nxt)
+        if nv >= cur_v or rng.random() < np.exp((nv - cur_v) / temp):
+            cur, cur_v = nxt, nv
+            if nv > best_v:
+                best, best_v = [(list(m), list(b)) for m, b in nxt], nv
+
+    return best
+
+
 def build_prediction_from_probs(
     ctx: HistoryContext,
     main_probs: np.ndarray,

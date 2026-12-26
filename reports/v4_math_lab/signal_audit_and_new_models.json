@@ -1,0 +1,158 @@
+{
+  "ssq": {
+    "audit": {
+      "n_draws": 1000,
+      "chi2_main": {
+        "stat": 33.027,
+        "p": 0.4167
+      },
+      "chi2_back": {
+        "stat": 24.16,
+        "p": 0.0624
+      },
+      "autocorr_tests": {
+        "total_tests": 165,
+        "sig_raw_p05": 7,
+        "expected_false_pos": 8.2,
+        "sig_after_fdr": 0,
+        "min_fdr_p": 0.8304,
+        "strongest": "球07@lag3(r=+0.0732)"
+      },
+      "repeat_prev": {
+        "obs_mean": 1.0881,
+        "theo_mean": 1.0909,
+        "z": -0.103,
+        "p": 0.9182
+      },
+      "runs_test": {
+        "sum": {
+          "z": 0.361,
+          "p": 0.7183
+        },
+        "span": {
+          "z": -0.809,
+          "p": 0.4186
+        },
+        "odd": {
+          "z": -0.493,
+          "p": 0.6223
+        }
+      },
+      "fft_periodicity": {
+        "total_balls": 33,
+        "sig_after_fdr": 0,
+        "min_fdr_p": 0.4192
+      }
+    },
+    "new_models": {
+      "fft_spectral": {
+        "dev_ll": 0.40291,
+        "test_ll": 0.40304,
+        "dev_pool12": 2.276,
+        "test_pool12": 2.087
+      },
+      "ising_coupling": {
+        "dev_ll": 0.40201,
+        "test_ll": 0.40207,
+        "dev_pool12": 2.208,
+        "test_pool12": 2.087
+      },
+      "cusum_regime": {
+        "dev_ll": 0.40343,
+        "test_ll": 0.40294,
+        "dev_pool12": 2.168,
+        "test_pool12": 2.193
+      },
+      "elasticnet_lag": {
+        "dev_ll": 0.40232,
+        "test_ll": 0.4021,
+        "dev_pool12": 2.204,
+        "test_pool12": 2.193
+      },
+      "pure_uniform": {
+        "dev_ll": 0.40204,
+        "test_ll": 0.40204,
+        "dev_pool12": 2.008,
+        "test_pool12": 2.307
+      }
+    }
+  },
+  "dlt": {
+    "audit": {
+      "n_draws": 1001,
+      "chi2_main": {
+        "stat": 30.448,
+        "p": 0.6425
+      },
+      "chi2_back": {
+        "stat": 9.325,
+        "p": 0.592
+      },
+      "autocorr_tests": {
+        "total_tests": 175,
+        "sig_raw_p05": 7,
+        "expected_false_pos": 8.8,
+        "sig_after_fdr": 0,
+        "min_fdr_p": 0.852,
+        "strongest": "球14@lag5(r=+0.0754)"
+      },
+      "repeat_prev": {
+        "obs_mean": 0.719,
+        "theo_mean": 0.7143,
+        "z": 0.203,
+        "p": 0.8393
+      },
+      "runs_test": {
+        "sum": {
+          "z": 0.27,
+          "p": 0.7873
+        },
+        "span": {
+          "z": -0.854,
+          "p": 0.3932
+        },
+        "odd": {
+          "z": -0.543,
+          "p": 0.587
+        }
+      },
+      "fft_periodicity": {
+        "total_balls": 35,
+        "sig_after_fdr": 0,
+        "min_fdr_p": 0.6632
+      }
+    },
+    "new_models": {
+      "fft_spectral": {
+        "dev_ll": 0.42395,
+        "test_ll": 0.42325,
+        "dev_pool12": 1.728,
+        "test_pool12": 1.773
+      },
+      "ising_coupling": {
+        "dev_ll": 0.42229,
+        "test_ll": 0.42222,
+        "dev_pool12": 1.616,
+        "test_pool12": 1.787
+      },
+      "cusum_regime": {
+        "dev_ll": 0.42399,
+        "test_ll": 0.42328,
+        "dev_pool12": 1.74,
+        "test_pool12": 1.72
+      },
+      "elasticnet_lag": {
+        "dev_ll": 0.42218,
+        "test_ll": 0.42263,
+        "dev_pool12": 1.756,
+        "test_pool12": 1.627
+      },
+      "pure_uniform": {
+        "dev_ll": 0.42225,
+        "test_ll": 0.42225,
+        "dev_pool12": 1.704,
+        "test_pool12": 1.68
+      }
+    }
+  }
+}

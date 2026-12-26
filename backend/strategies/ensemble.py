@@ -7,7 +7,13 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 
 from backend.database import get_active_champion_genome
-from backend.strategies import BaseStrategy, HistoryContext, build_prediction_from_probs, normalize_probs
+from backend.strategies import (
+    BaseStrategy,
+    HistoryContext,
+    build_prediction_from_probs,
+    normalize_probs,
+    select_sa_disjoint_portfolio,
+)
 
 # Dev 250 期严格零泄露求解出的双彩种 16 非随机流派推荐黄金配比 (0.70 相关性去冗余护栏 + 0.30 L2正则凸优化)
 OPTIMAL_WEIGHTS_V3: Dict[str, Dict[str, float]] = {
@@ -241,10 +247,17 @@ class EvolvedChampionStrategy(BaseStrategy):
         top_desc = "、".join(f"{name_map.get(k, k)}({v}%)" for k, v in top3)
 
         unpop_b = float(genome.get("unpopular_boost", opt_p["unpopular_boost"]))
+        # v4.1 升级：当 5 注以内的标准预算启用 SA 2-opt 严格零重叠互斥优化器
+        custom_tks = None
+        if n_tickets <= max(1, ctx.cfg.main_max // ctx.cfg.main_count) and unpop_b > 0:
+            rng_sa = np.random.default_rng(ctx.seed + 1515)
+            custom_tks = select_sa_disjoint_portfolio(
+                ctx.cfg, mp, bp, n_tickets=n_tickets, rng=rng_sa, steps=180,
+                unpopular_boost=unpop_b, latest_main=ctx.draws[-1]["main"] if ctx.draws else None,
+            )
         rationale = (
-            f"v3.0 第 Gen-{gen_num} 代终极融合体：16 派去冗余最优权重 + 护后区次模正交防撞"
-            f"（div={genome.get('diversity_weight', opt_p['diversity_weight']):.2f}, 避撞权重={unpop_b:.2f}）；"
-            f"核心主导：{top_desc}。"
+            f"v4.1 第 Gen-{gen_num} 代终极融合体：16 派去冗余最优权重 + SA 2-opt 严格零重叠互斥防撞"
+            f"（核心主导：{top_desc}）。"
         )
         return build_prediction_from_probs(
             ctx,
@@ -252,6 +265,7 @@ class EvolvedChampionStrategy(BaseStrategy):
             bp,
             rationale=rationale,
             n_tickets=n_tickets,
+            custom_tickets=custom_tks,
             extra={"generation": gen_num, "weights": weight_pct, "genome": genome},
             rng_salt=1515,
             use_orthogonal=True,
