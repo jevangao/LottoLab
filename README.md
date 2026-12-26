@@ -60,8 +60,10 @@ powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
 
 脚本会自动创建 `.venv`、安装依赖、引导填写 `.env`（飞书自定义机器人 `FEISHU_WEBHOOK_URL` 与可选 `FEISHU_SECRET`），并注册两条 Windows 计划任务（错过时间开机自动补跑）：
 
-- `LottoLab_Pick`：每天 **18:00** 自动判断开奖日（二/四/日双色球，一/三/六大乐透，周五跳过）→ 出 5 注并锁定存证 → 推送飞书卡片
-- `LottoLab_Settle`：每天 **22:30** 开奖后自动结算对账 → 推送战绩与累计账本卡片
+- `LottoLab_Pick`：每天 **18:00** 自动检查升级代码 + 判断开奖日（二/四/日双色球，一/三/六大乐透，周五跳过）→ 出 5 注并锁定存证 → 推送飞书卡片
+- `LottoLab_Settle`：每天 **22:30** 自动检查升级代码 + 开奖后结算对账 → 推送战绩与累计账本卡片
+
+每次定时运行前会自动执行 `git pull --ff-only origin main`（若 `requirements.txt` 有变更还会自动更新依赖）；若临时断网则自动沿用当前版本照常出号。
 
 若某天官方接口连接失败，机器人也会自动向飞书发送橙色告警提醒。手动测试预览：
 

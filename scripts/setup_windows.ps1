@@ -49,7 +49,7 @@ Register-ScheduledTask -TaskName "LottoLab_Settle" -Action $ActionSettle -Trigge
 
 Write-Host ""
 Write-Host "=== 配置完成！===" -ForegroundColor Green
-Write-Host "已注册两条定时任务（错过时间开机后会自动补跑）："
+Write-Host "已注册两条定时任务（每次运行前自动 git pull 自升级，错过时间开机后自动补跑）："
 Write-Host "  - LottoLab_Pick   : 每天 18:00（二/四/日双色球，一/三/六大乐透，周五自动跳过）"
 Write-Host "  - LottoLab_Settle : 每天 22:30（开奖后自动对账并推送飞书）"
 Write-Host ""

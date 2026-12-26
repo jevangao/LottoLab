@@ -21,6 +21,7 @@ data/*.db
 data/*.db-wal
 data/*.db-shm
 data/*.db-journal
+ledger/
 reports/goal_lab/*.pkl
 logs/
 *.log
