@@ -3,361 +3,365 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LottoLab · 多流派彩票算法竞技场 & 滚动回测实验台</title>
+  <title>LottoLab · 智能选号器</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #090e1a;
-      --surface-1: #111827;
-      --surface-2: #0f172a;
-      --surface-3: #1e293b;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --red-ball: #e11d48;
-      --red-ball-dark: #9f1239;
-      --blue-ball: #2563eb;
-      --blue-ball-dark: #1e40af;
+      --bg: #0b101b;
+      --surface: #121826;
+      --surface-sub: #0f1522;
+      --surface-hover: #192235;
+      --line: rgba(148, 163, 184, 0.12);
+      --line-strong: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --red: #e11d48;
+      --red-dark: #9f1239;
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
       --green: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
-      --radius: 12px;
-      --radius-sm: 8px;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.55;
+      color: var(--text);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 20px 64px;
-    }
-
-    /* 顶栏 */
+    /* 顶栏：极简单行 */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(9, 14, 26, 0.86);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      background: rgba(11, 16, 27, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .header-inner {
-      max-width: 1280px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #fff;
     }
-    .brand span {
+    .brand small {
+      font-weight: 500;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-3);
+      margin-left: 6px;
     }
-
-    .lottery-switch {
+    .seg {
       display: inline-flex;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
       border-radius: 999px;
       padding: 3px;
-      gap: 4px;
+      gap: 2px;
     }
-    .lottery-btn {
+    .seg button {
       border: none;
       background: transparent;
-      color: var(--text-secondary);
-      padding: 6px 16px;
+      color: var(--text-2);
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: background 0.15s, color 0.15s;
     }
-    .lottery-btn.active {
-      background: var(--accent);
+    .seg button.active {
+      background: var(--surface-hover);
       color: #fff;
     }
-
-    .latest-strip {
+    .header-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      font-size: 12.5px;
+      color: var(--text-2);
     }
 
-    /* 按钮层级：严格区分 Primary CTA 与幽灵次按钮 */
+    /* 主容器 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* 3 个主导航 Tab */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab:hover { color: #fff; }
+    .tab.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 按钮层级：严格区分唯一 Primary CTA 与幽灵次按钮 */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       border-radius: var(--radius-sm);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 10px 18px;
       cursor: pointer;
-      transition: all 0.16s;
       border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
     }
     .btn-primary {
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.28);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-ghost {
       background: transparent;
-      color: var(--text-secondary);
-      border-color: var(--border);
+      color: var(--text-2);
+      border-color: var(--line-strong);
     }
-    .btn-ghost:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
-
-    /* 主导航 Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      margin: 22px 0 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      overflow-x: auto;
-    }
-    .nav-tab {
-      border: none;
+    .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+    .btn-text {
       background: transparent;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
+      color: var(--text-2);
+      padding: 6px 8px;
+      font-size: 12.5px;
     }
-    .nav-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
-    .nav-tab.active {
-      color: #fff;
-      background: var(--surface-3);
-    }
+    .btn-text:hover { color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
 
-    /* 球体徽章 */
-    .balls { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    /* 球体 */
+    .balls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .ball {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #fff;
-      user-select: none;
     }
-    .ball-sm { width: 23px; height: 23px; font-size: 11px; }
-    .ball-main {
-      background: radial-gradient(circle at 32% 28%, #fb7185, var(--red-ball) 55%, var(--red-ball-dark));
-    }
-    .ball-back {
-      background: radial-gradient(circle at 32% 28%, #60a5fa, var(--blue-ball) 55%, var(--blue-ball-dark));
-    }
-    .ball-sep {
-      color: var(--text-muted);
-      font-size: 11px;
-      margin: 0 2px;
-    }
+    .ball-sm { width: 24px; height: 24px; font-size: 11.5px; }
+    .ball-m { background: radial-gradient(circle at 32% 28%, #fb7185, var(--red) 60%, var(--red-dark)); }
+    .ball-b { background: radial-gradient(circle at 32% 28%, #60a5fa, var(--blue) 60%, var(--blue-dark)); }
+    .ball-plus { color: var(--text-3); font-size: 12px; margin: 0 2px; }
+    .back-group { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-    /* 卡片与主次聚焦 */
-    .hero-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(17, 24, 39, 0.96) 55%);
-      border: 1px solid rgba(99, 102, 241, 0.30);
+    /* 首页主角卡片（唯一强焦点） */
+    .hero {
+      background: var(--surface);
+      border: 1px solid rgba(59, 130, 246, 0.25);
       border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      padding: 26px 28px;
+      margin-bottom: 18px;
     }
-    .hero-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      color: #fff;
-    }
-    .hero-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin: 0 0 12px;
-    }
-
-    .card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--text-primary);
-    }
-    .muted { color: var(--text-secondary); font-size: 12.5px; }
-    .dim { color: var(--text-muted); font-size: 12px; }
-
-    /* 阵营筛选胶囊 */
-    .filter-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--accent-soft);
-      border-color: rgba(99, 102, 241, 0.45);
-      color: #c7d2fe;
-      font-weight: 600;
-    }
-
-    /* 竞技场选手网格 */
-    .arena-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-      gap: 14px;
-    }
-    .contestant-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.16s;
-    }
-    .contestant-card:hover { border-color: var(--border-strong); }
-    .contestant-top {
+    .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
-    .contestant-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 15px;
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: #60a5fa;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 24px;
       font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
     }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-2);
+      margin: 4px 0 0;
     }
-    .tag {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-3);
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .tag-good { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-    .tag-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-    .tag-bad  { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
 
-    .rationale-box {
-      background: var(--surface-2);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
+    /* 推荐号码列表 */
     .ticket-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
     .ticket-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 5px 8px;
-      background: rgba(15, 23, 42, 0.6);
-      border-radius: 6px;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-sub);
+      border-radius: 12px;
+      flex-wrap: wrap;
     }
-    .pool-strip {
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
+    .ticket-left {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .card-actions {
+    .ticket-idx {
+      width: 22px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .ticket-meta {
       display: flex;
+      align-items: center;
       gap: 8px;
-      padding-top: 4px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .badge-good { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+    .badge-warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--text-2);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* 表格 */
+    /* 极简双栏辅助卡片 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .muted { color: var(--text-2); font-size: 13px; }
+    .dim { color: var(--text-3); font-size: 12px; }
+
+    /* 防撞进度条 */
+    .meter {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 10px;
+    }
+    .meter > div {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 999px;
+    }
+
+    /* 折叠抽屉（把次要高级功能优雅藏起来，绝不喧宾夺主） */
+    details.drawer {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    details.drawer > summary {
+      list-style: none;
+      padding: 15px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.drawer > summary::-webkit-details-marker { display: none; }
+    details.drawer > summary:hover { color: #fff; background: rgba(255,255,255,0.02); }
+    details.drawer[open] > summary { border-bottom: 1px solid var(--line); color: #fff; }
+    .drawer-body { padding: 18px 22px; }
+
+    /* 精简表格 */
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -367,521 +371,455 @@
     }
     th {
       text-align: left;
-      padding: 10px 10px;
-      color: var(--text-muted);
+      padding: 9px 10px;
+      color: var(--text-3);
       font-weight: 600;
       font-size: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
     td {
       padding: 10px 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.06);
       white-space: nowrap;
     }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    .num-pos { color: var(--green); font-weight: 600; }
-    .num-neg { color: var(--rose); }
+    .pos { color: var(--green); font-weight: 600; }
+    .neg { color: var(--text-2); }
 
-    /* 图表容器 */
-    .chart-box {
-      position: relative;
-      height: 320px;
-      width: 100%;
+    /* KPI 条 */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
+    .kpi {
+      background: var(--surface-sub);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-3); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    /* 选球面板（工具箱） */
-    .picker-grid {
+    /* 选球器 */
+    .picker {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 8px 0 12px;
+      margin: 8px 0 14px;
     }
-    .pick-ball {
+    .pick {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text-secondary);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-sub);
+      color: var(--text-2);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.14s;
     }
-    .pick-ball:hover { border-color: #cbd5e1; color: #fff; }
-    .pick-ball.sel-main {
-      background: var(--red-ball);
-      border-color: #fb7185;
-      color: #fff;
-    }
-    .pick-ball.sel-dan {
-      background: var(--amber);
-      border-color: #fde68a;
-      color: #111827;
-    }
-    .pick-ball.sel-back {
-      background: var(--blue-ball);
-      border-color: #60a5fa;
-      color: #fff;
-    }
+    .pick.on-m { background: var(--red); border-color: #fb7185; color: #fff; }
+    .pick.on-b { background: var(--blue); border-color: #60a5fa; color: #fff; }
 
-    /* 热力色块 */
-    .heat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 6px;
-    }
-    .heat-cell {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-    .heat-cell.hot { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.1); }
-    .heat-cell.cold { border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08); }
-    .heat-cell.in-latest { box-shadow: inset 0 0 0 1.5px #fbbf24; }
-    .heat-num { font-size: 14px; font-weight: 700; }
-    .heat-meta { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
-
-    /* 表单控件 */
-    .form-row {
+    /* 紧凑表单 */
+    .row {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      margin-bottom: 12px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field label { font-size: 11.5px; color: var(--text-muted); }
-    .field input, .field select {
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 13px;
-      min-width: 88px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .kpi {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; color: var(--text-3); }
+    .field select, .field input {
+      background: var(--surface-sub);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      min-width: 90px;
+    }
+
+    /* 各流派折叠小网格 */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 12px 14px;
     }
-    .kpi-label { font-size: 11.5px; color: var(--text-muted); }
-    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--surface-3);
-      border: 1px solid var(--border-strong);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      display: none;
-    }
-
+    .chart-box { position: relative; height: 270px; width: 100%; }
     .section { display: none; }
     .section.active { display: block; }
 
-    .disclaimer {
-      margin-top: 32px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(148, 163, 184, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
       font-size: 12px;
+      color: var(--text-3);
     }
 
-    @media (max-width: 640px) {
-      .arena-grid { grid-template-columns: 1fr; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--line-strong);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 90;
+    }
+
+    @media (max-width: 680px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero { padding: 20px 18px; }
+      .hero-title { font-size: 20px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <h1>LottoLab</h1>
-        <span>多流派彩票算法竞技场 &amp; 滚动回测实验台</span>
+      <div class="brand">LottoLab <small>v4.0</small></div>
+
+      <div class="seg" role="group" aria-label="彩种切换">
+        <button id="lot-ssq" class="active" onclick="setLottery('ssq')">双色球</button>
+        <button id="lot-dlt" onclick="setLottery('dlt')">大乐透</button>
       </div>
 
-      <div class="lottery-switch">
-        <button class="lottery-btn active" id="btn-ssq" onclick="switchLottery('ssq')">双色球 SSQ</button>
-        <button class="lottery-btn" id="btn-dlt" onclick="switchLottery('dlt')">超级大乐透 DLT</button>
-      </div>
-
-      <div class="latest-strip">
-        <span id="latest-info">加载开奖数据中...</span>
-        <button class="btn btn-ghost btn-sm" id="btn-sync" onclick="syncOfficial()">同步官方开奖</button>
+      <div class="header-right">
+        <span id="top-latest">加载中...</span>
+        <button class="btn btn-text" id="btn-sync" onclick="syncNow()">同步开奖</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="arena" onclick="switchTab('arena')">多流派竞技场</button>
-      <button class="nav-tab" data-tab="backtest" onclick="switchTab('backtest')">滚动回测排行榜</button>
-      <button class="nav-tab" data-tab="evolution" onclick="switchTab('evolution')">进化实验室 (持续迭代)</button>
-      <button class="nav-tab" data-tab="tools" onclick="switchTab('tools')">统计体检 &amp; 旋转矩阵 / 博弈工具箱</button>
-      <button class="nav-tab" data-tab="locks" onclick="switchTab('locks')">期前锁定实盘对账</button>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="today" onclick="setTab('today')">今日选号</button>
+      <button class="tab" data-tab="records" onclick="setTab('records')">真实战绩</button>
+      <button class="tab" data-tab="tools" onclick="setTab('tools')">实用工具</button>
     </nav>
 
-    <!-- 1. 多流派竞技场 -->
-    <section id="sec-arena" class="section active">
-      <div class="hero-card">
-        <div>
-          <h2 class="hero-title" id="arena-title">第 -- 期 · 19 位全谱系流派选手同台交卷</h2>
-          <p class="hero-sub" id="arena-sub">涵盖大数据回归(GBDT/BVAR/序列MLP)、梅花易数与干支九宫、GitHub 开源高阶(Copula/关联规则/量子游走)、传统统计、AI演化与 v3.0 融合进化体</p>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="dim">全流派共识 Top 12：</span>
-            <div id="arena-consensus" class="balls"></div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-          <button class="btn btn-primary" id="btn-lock-all" onclick="lockAllArena()">锁定本期全部 19 派预测</button>
-          <span class="dim">锁定后写入本地数据库不可篡改，开奖后一键对账</span>
-        </div>
-      </div>
-
-      <div class="filter-pills" id="group-filters">
-        <button class="pill active" onclick="filterGroup('ALL', this)">全部 19 派</button>
-        <button class="pill" onclick="filterGroup('集成裁判', this)">v3.0 融合与在线学习</button>
-        <button class="pill" onclick="filterGroup('大数据回归', this)">大数据回归</button>
-        <button class="pill" onclick="filterGroup('开源高阶', this)">开源高阶</button>
-        <button class="pill" onclick="filterGroup('AI与演化', this)">AI 与演化</button>
-        <button class="pill" onclick="filterGroup('传统统计', this)">传统统计</button>
-        <button class="pill" onclick="filterGroup('赛博玄学', this)">梅花易数 &amp; 玄学</button>
-        <button class="pill" onclick="filterGroup('对照组', this)">对照组</button>
-      </div>
-
-      <div class="arena-grid" id="arena-grid">
-        <div class="card">正在计算 19 位流派选手的当期推理结果...</div>
-      </div>
-    </section>
-
-    <!-- 2. 滚动回测排行榜 -->
-    <section id="sec-backtest" class="section">
-      <div class="card">
-        <div class="card-header">
+    <!-- ============ 1. 今日选号（首页唯一核心焦点） ============ -->
+    <section id="sec-today" class="section active">
+      <div class="hero">
+        <div class="hero-top">
           <div>
-            <h2 class="card-title">严格无未来函数滚动回测（Walk-Forward Backtest）</h2>
-            <div class="muted" id="bt-meta">预测第 t 期时严格只可见 1..t-1 期历史数据，按官方真实奖级表逐期结算</div>
+            <div class="hero-eyebrow" id="t-eyebrow">推荐方案</div>
+            <h1 class="hero-title" id="t-title">第 -- 期 · 本期选号</h1>
+            <p class="hero-sub" id="t-sub">正在计算融合方案...</p>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <select id="bt-periods" style="background:var(--surface-2);border:1px solid var(--border-strong);color:#fff;padding:7px 10px;border-radius:6px;font-size:13px;">
-              <option value="30">近 30 期</option>
-              <option value="60" selected>近 60 期</option>
-              <option value="100">近 100 期</option>
-              <option value="150">近 150 期</option>
-            </select>
-            <button class="btn btn-primary" id="btn-run-bt" onclick="runBacktest(true)">运行严格滚动回测</button>
+
+          <div class="seg" role="group" aria-label="预算档位">
+            <button id="b-10" class="active" onclick="setBudget(10)">¥10</button>
+            <button id="b-20" onclick="setBudget(20)">¥20</button>
+            <button id="b-40" onclick="setBudget(40)">¥40</button>
           </div>
         </div>
 
-        <div class="kpi-grid" id="bt-kpis"></div>
+        <div class="ticket-list" id="t-tickets">
+          <div class="muted">正在生成推荐组合...</div>
+        </div>
 
-        <div class="chart-box">
-          <canvas id="equity-chart"></canvas>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-copy" onclick="copyPlan()">复制本期号码</button>
+          <button class="btn btn-ghost" id="btn-lock" onclick="lockCurrent()">锁定存证（参与对账）</button>
+          <button class="btn btn-text" onclick="openInTools()">把大底送去缩水 →</button>
         </div>
-        <div class="dim" style="margin-top:8px;">提示：点击图例可单独隐藏/高亮某位选手；虚线为「纯随机机选」基准照妖镜。</div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">多流派量化战绩排行榜</h3>
-          <span class="dim" id="bt-theo-tip"></span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>排名</th>
-                <th>流派选手</th>
-                <th>阵营</th>
-                <th>投入 / 奖金</th>
-                <th>ROI</th>
-                <th>中奖期率</th>
-                <th>最高奖级</th>
-                <th>12码大底均中</th>
-                <th>校准 LogLoss</th>
-                <th>统计检验 (z / p)</th>
-                <th>防撞号均分</th>
-              </tr>
-            </thead>
-            <tbody id="bt-tbody">
-              <tr><td colspan="11" class="muted">正在加载回测数据...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2.5 进化实验室 -->
-    <section id="sec-evolution" class="section">
-      <div class="hero-card">
-        <div>
-          <h2 class="hero-title" id="evo-title">Walk-Forward 多代自进化实验室（含过拟合守门员）</h2>
-          <p class="hero-sub" id="evo-sub">严格物理隔离：仅在【训练窗 90 期】执行遗传变异与参数寻优，随后在【样本外盲测窗 60 期】考真题，通过守门员才晋升为现役冠军基因</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary" id="btn-evo-1" onclick="runEvolution(1)">进化下一代 (+1 Gen)</button>
-          <button class="btn btn-ghost" id="btn-evo-3" onclick="runEvolution(3)">连续进化 3 代</button>
-          <button class="btn btn-ghost btn-sm" onclick="resetEvolution()">重置基因库</button>
+        <div class="hero-note">
+          <span id="t-coverage">覆盖：--</span>
+          <span id="t-pool">12 码大底：--</span>
         </div>
       </div>
 
-      <div class="kpi-grid" id="evo-kpis"></div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:16px;margin-bottom:16px;">
+      <!-- 下方极简双卡 -->
+      <div class="two-col">
         <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3 class="card-title">代际进化曲线（训练窗 vs 严格样本外盲测窗）</h3>
-            <span class="dim">看清真优化与过拟合落差</span>
+          <div class="card-title">
+            <span>上期开奖与对账</span>
+            <span class="dim" id="last-date">--</span>
           </div>
-          <div class="chart-box" style="height:260px;">
-            <canvas id="evo-chart"></canvas>
-          </div>
+          <div id="last-balls" style="margin-bottom:10px;">--</div>
+          <div class="muted" id="last-result">锁定本期后，下次开奖会自动核对奖金与累计盈亏。</div>
         </div>
 
         <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3 class="card-title">现役冠军基因 · 各流派话语权分配</h3>
-            <span class="dim" id="evo-params-meta">加载中...</span>
+          <div class="card-title">
+            <span>防撞号体检</span>
+            <span class="badge badge-good" id="unpop-badge">-- 分</span>
           </div>
-          <div id="evo-weights-bars" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <div class="meter"><div id="unpop-bar" style="width:0%"></div></div>
+          <div class="muted" id="unpop-desc">避开生日扎堆、等差数列和投注单斜线，减少中大奖平分奖池的概率。</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">代际演化与守门员裁决日志</h3>
-          <span class="dim">持久化落盘至本地 SQLite，随时可继续迭代</span>
+      <div style="height:16px;"></div>
+
+      <!-- 次要细节全部收进默认折叠抽屉，首页绝不臃肿 -->
+      <details class="drawer" id="drawer-arena" ontoggle="if(this.open) loadArenaDetail()">
+        <summary>
+          <span>想自己挑？展开查看各流派 &amp; 真实 AI 大模型意见</span>
+          <span class="dim">默认收起</span>
+        </summary>
+        <div class="drawer-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <div class="seg">
+              <button id="ar-elite" class="active" onclick="setArenaScope('elite')">精锐 8 派</button>
+              <button id="ar-all" onclick="setArenaScope('all')">全部 19 派</button>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-llm" onclick="loadLLM(false)">查看真实大模型交卷</button>
+          </div>
+          <div id="llm-box" style="margin-bottom:12px;display:none;"></div>
+          <div class="mini-grid" id="arena-mini-grid">
+            <div class="muted">展开后自动加载...</div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>代数</th>
-                <th>状态</th>
-                <th>训练窗 ROI / 综合分</th>
-                <th>样本外 ROI</th>
-                <th>样本外中奖期率</th>
-                <th>样本外12码均中</th>
-                <th>样本外 LogLoss</th>
-                <th>守门员复盘说明</th>
-              </tr>
-            </thead>
-            <tbody id="evo-tbody">
-              <tr><td colspan="8" class="muted">尚无进化记录，点击右上角「进化下一代」开始第 1 次迭代。</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </details>
     </section>
 
-    <!-- 3. 统计体检 & 数学工具箱 -->
-    <section id="sec-tools" class="section">
-      <!-- 随机性科学体检 -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">历史开奖科学随机性体检 &amp; 冷热遗漏矩阵</h2>
-            <div class="muted" id="rand-verdict">加载中...</div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span class="dim">统计窗口：</span>
-            <select id="stat-window" onchange="loadOverview()" style="background:var(--surface-2);border:1px solid var(--border-strong);color:#fff;padding:5px 10px;border-radius:6px;font-size:12.5px;">
-              <option value="30">近 30 期</option>
-              <option value="50" selected>近 50 期</option>
-              <option value="100">近 100 期</option>
-              <option value="300">近 300 期</option>
-            </select>
-          </div>
+    <!-- ============ 2. 真实战绩（双排行榜：未来真考 vs 过去回测） ============ -->
+    <section id="sec-records" class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div class="seg">
+          <button id="rec-live" class="active" onclick="setRecordView('live')">实盘锁定榜（未来真考）</button>
+          <button id="rec-bt" onclick="setRecordView('bt')">历史回测榜（过去考卷）</button>
         </div>
-        <div class="kpi-grid" id="stat-kpis"></div>
-        <div class="dim" style="margin-bottom:6px;">主区号码冷热与当前遗漏（红框=热号 / 蓝框=冷号 / 金边=上期刚开）：</div>
-        <div class="heat-grid" id="main-heat-grid"></div>
-        <div class="dim" style="margin:12px 0 6px;">后区号码冷热与当前遗漏：</div>
-        <div class="heat-grid" id="back-heat-grid"></div>
+        <button class="btn btn-primary btn-sm" id="rec-action" onclick="handleRecordAction()">同步开奖并自动对账</button>
       </div>
 
-      <!-- 工具箱选球共享池 -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3 class="card-title">互动选号池（旋转矩阵缩水 · 条件过滤 · 反热门博弈评分 · 全历史回测）</h3>
-            <div class="muted">点击球号自选，或在「多流派竞技场」点任意选手卡片上的按钮一键导入大底</div>
+      <!-- 视图 A：实盘锁定榜 -->
+      <div id="view-live">
+        <div class="kpis" id="live-kpis"></div>
+        <div class="card">
+          <div class="card-title">
+            <span>开奖前锁定 → 开奖后结算排行榜</span>
+            <span class="dim" id="live-pending">待开奖：--</span>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="fillConsensusPool()">填入共识 12 码</button>
-            <button class="btn btn-ghost btn-sm" onclick="fillRandomPool()">随机 10 码</button>
-            <button class="btn btn-ghost btn-sm" onclick="clearPool()">清空</button>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>选手</th>
+                  <th>已结算期数</th>
+                  <th>中奖期率</th>
+                  <th>投入 → 奖金</th>
+                  <th>ROI</th>
+                  <th>最高奖级</th>
+                </tr>
+              </thead>
+              <tbody id="live-tbody">
+                <tr><td colspan="7" class="muted">暂无已结算锁定记录。去「今日选号」点锁定，或启用 Windows 每天 18:00 自动锁盘，开奖后这里会自动记真实成绩。</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
+      </div>
 
-        <div class="dim">主区号码池（已选 <strong id="sel-main-cnt" style="color:#fff">0</strong> 个；按住 Shift 点击可设为金色胆码）：</div>
-        <div class="picker-grid" id="picker-main"></div>
-        <div class="dim">后区号码池（已选 <strong id="sel-back-cnt" style="color:#fff">0</strong> 个）：</div>
-        <div class="picker-grid" id="picker-back"></div>
-
-        <!-- 子功能切换 -->
-        <div class="filter-pills" style="margin-top:14px;">
-          <button class="pill active" onclick="switchToolMode('wheel', this)">1. 组合数学旋转矩阵缩水</button>
-          <button class="pill" onclick="switchToolMode('filter', this)">2. 条件缩水 + 防撞号评分</button>
-          <button class="pill" onclick="switchToolMode('hit', this)">3. 全历史守号命中回测</button>
-        </div>
-
-        <!-- 工具 1: 旋转矩阵 -->
-        <div id="tool-wheel">
-          <div class="form-row">
-            <div class="field">
-              <label>数学保底档位（中 k 保 t）</label>
-              <select id="wheel-t">
-                <option value="4" selected>保 4（高性价比紧凑矩阵）</option>
-                <option value="3">保 3（极简超省钱矩阵）</option>
-                <option value="5">保 5（高覆盖矩阵）</option>
-              </select>
-            </div>
-            <button class="btn btn-primary" onclick="runWheel()">生成覆盖设计旋转矩阵</button>
-          </div>
-          <div id="wheel-result"></div>
-        </div>
-
-        <!-- 工具 2: 条件缩水 + 防撞号 -->
-        <div id="tool-filter" style="display:none;">
-          <div class="form-row">
-            <div class="field"><label>和值下限</label><input type="number" id="f-sum-min" value="75" /></div>
-            <div class="field"><label>和值上限</label><input type="number" id="f-sum-max" value="130" /></div>
-            <div class="field"><label>跨度下限</label><input type="number" id="f-span-min" value="15" /></div>
-            <div class="field"><label>跨度上限</label><input type="number" id="f-span-max" value="31" /></div>
-            <div class="field">
-              <label>连号规则</label>
-              <select id="f-consec">
-                <option value="any">不限</option>
-                <option value="exclude">排除连号</option>
-                <option value="require">必须含连号</option>
-              </select>
-            </div>
-            <div class="field"><label>最低防撞号分</label><input type="number" id="f-unpop" value="72" min="0" max="95" /></div>
-            <button class="btn btn-primary" onclick="runFilter()">执行缩水并按防撞号排序</button>
-          </div>
-          <div id="filter-result"></div>
-        </div>
-
-        <!-- 工具 3: 历史守号命中回测 -->
-        <div id="tool-hit" style="display:none;">
-          <div class="form-row">
-            <div class="field">
-              <label>回测历史范围</label>
-              <select id="hit-recent">
-                <option value="0" selected>本地全部历史开奖（约 500 期）</option>
+      <!-- 视图 B：历史回测榜 -->
+      <div id="view-bt" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select id="bt-periods" onchange="loadBacktest(false)" style="background:var(--surface-sub);border:1px solid var(--line-strong);color:#fff;padding:6px 10px;border-radius:8px;font-size:12.5px;">
+                <option value="30">近 30 期</option>
+                <option value="60" selected>近 60 期</option>
                 <option value="100">近 100 期</option>
-                <option value="50">近 50 期</option>
+                <option value="150">近 150 期</option>
               </select>
+              <div class="seg">
+                <button id="bt-elite" class="active" onclick="setBtScope('elite')">精锐核心组</button>
+                <button id="bt-all" onclick="setBtScope('all')">全部 19 派</button>
+              </div>
             </div>
-            <button class="btn btn-primary" onclick="runHitCheck()">查这组号历史上中过几次奖</button>
+            <span class="dim" id="bt-meta">严格屏蔽当期开奖 · 虚线为纯随机机选基准</span>
           </div>
-          <div id="hit-result"></div>
+          <div class="chart-box"><canvas id="bt-chart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>流派</th>
+                  <th>中奖期率</th>
+                  <th>投入 → 奖金</th>
+                  <th>ROI</th>
+                  <th>12码均中</th>
+                  <th>校准 LogLoss</th>
+                </tr>
+              </thead>
+              <tbody id="bt-tbody">
+                <tr><td colspan="7" class="muted">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
+
+      <!-- 进化实验室折叠起来 -->
+      <details class="drawer" id="drawer-evo" ontoggle="if(this.open) loadEvo()">
+        <summary>
+          <span>高级：多代 Walk-Forward 进化实验室（含过拟合守门员）</span>
+          <span class="dim">默认收起</span>
+        </summary>
+        <div class="drawer-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="muted" id="evo-meta">在训练窗进化变异、样本外盲测窗考真题，通过守门员才晋升。</span>
+            <button class="btn btn-ghost btn-sm" id="btn-evo" onclick="runEvo1()">进化下一代 (+1 Gen)</button>
+          </div>
+          <div class="chart-box" style="height:220px;margin-bottom:14px;"><canvas id="evo-chart"></canvas></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>代数</th><th>判定</th><th>训练窗 ROI</th><th>样本外 ROI</th><th>样本外期率</th><th>说明</th></tr>
+              </thead>
+              <tbody id="evo-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
-    <!-- 4. 期前锁定实盘对账 -->
-    <section id="sec-locks" class="section">
+    <!-- ============ 3. 实用工具（清晰 2 步流水线） ============ -->
+    <section id="sec-tools" class="section">
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">期前锁定记录 &amp; 实盘自动对账本</h2>
-            <div class="muted">模仿彩霸网机制：开奖前锁定不可修改，开奖后点击同步自动结算真实中奖战绩</div>
-          </div>
-          <button class="btn btn-primary" onclick="syncAndRefreshLocks()">同步官方开奖并自动对奖</button>
+        <div class="card-title">
+          <span>第一步：确认你的号码池</span>
+          <span style="display:flex;gap:6px;">
+            <button class="btn btn-text" onclick="fillTodayPool()">填入本期大底</button>
+            <button class="btn btn-text" onclick="fillRandomPool()">随机 10 码</button>
+            <button class="btn btn-text" onclick="clearPool()">清空</button>
+          </span>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>目标期号</th>
-                <th>流派选手</th>
-                <th>锁定时间</th>
-                <th>状态</th>
-                <th>首推单式</th>
-                <th>12码池命中</th>
-                <th>最高奖级</th>
-                <th>实盘奖金 / 成本</th>
-              </tr>
-            </thead>
-            <tbody id="locks-tbody">
-              <tr><td colspan="8" class="muted">暂无锁定记录，可去「多流派竞技场」一键锁定当期预测。</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="dim">主区（已选 <strong id="p-m-cnt" style="color:#fff">0</strong> 个）</div>
+        <div class="picker" id="picker-m"></div>
+        <div class="dim">后区（已选 <strong id="p-b-cnt" style="color:#fff">0</strong> 个）</div>
+        <div class="picker" id="picker-b"></div>
       </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:14px;">
+          <span>第二步：你想用这组号做什么？</span>
+          <div class="seg">
+            <button id="tm-wheel" class="active" onclick="setToolMode('wheel')">省钱旋转矩阵</button>
+            <button id="tm-filter" onclick="setToolMode('filter')">避撞过滤</button>
+            <button id="tm-hit" onclick="setToolMode('hit')">查历史命中</button>
+          </div>
+        </div>
+
+        <div id="tool-wheel" class="row">
+          <div class="field">
+            <label>保底档位</label>
+            <select id="w-t">
+              <option value="4" selected>保 4（推荐）</option>
+              <option value="3">保 3（最省钱）</option>
+              <option value="5">保 5（高覆盖）</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="runCurrentTool()">生成缩水方案</button>
+        </div>
+
+        <div id="tool-filter" class="row" style="display:none;">
+          <div class="field"><label>最低避撞分</label><input type="number" id="f-unpop" value="75" min="0" max="95" /></div>
+          <div class="field">
+            <label>连号</label>
+            <select id="f-consec">
+              <option value="any">不限</option>
+              <option value="exclude">排除连号</option>
+              <option value="require">必含连号</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="runCurrentTool()">筛选最冷门组合</button>
+        </div>
+
+        <div id="tool-hit" class="row" style="display:none;">
+          <div class="field">
+            <label>回测范围</label>
+            <select id="h-recent">
+              <option value="0" selected>全部历史（约 500–1000 期）</option>
+              <option value="100">近 100 期</option>
+              <option value="50">近 50 期</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="runCurrentTool()">查历史中奖记录</button>
+        </div>
+
+        <div id="tool-output" class="muted">选好号码池后点按钮即可计算。</div>
+      </div>
+
+      <details class="drawer" id="drawer-stats" ontoggle="if(this.open) loadQuickStats()">
+        <summary>
+          <span>参考：历史开奖随机性体检（卡方检验）</span>
+          <span class="dim">默认收起</span>
+        </summary>
+        <div class="drawer-body" id="stats-body">
+          <div class="muted">展开查看卡方均匀性检验与冷热概要...</div>
+        </div>
+      </details>
     </section>
 
-    <div class="disclaimer">
-      科学实验声明：中国福利彩票双色球与体育彩票大乐透均为独立的物理随机摇奖事件，任何统计学、机器学习、图算法或传统文化排盘模型都无法打破长期数学期望。LottoLab 旨在提供严谨的无未来函数滚动回测、统计显著性验证、组合数学覆盖设计与博弈论避撞号实验，仅供数据科学探索与娱乐体验，请理性看待、切勿沉迷投入。
+    <div class="footer-note">
+      双色球与大乐透均为独立物理随机摇奖，LottoLab 用于数学覆盖优化、防撞号与透明实盘记账，请理性娱乐、控制预算。
     </div>
   </main>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const state = {
+    const S = {
       lottery: 'ssq',
-      tab: 'arena',
-      groupFilter: 'ALL',
-      overview: null,
+      budget: 10,
+      tab: 'today',
+      recordView: 'live',
+      arenaScope: 'elite',
+      btScope: 'elite',
+      toolMode: 'wheel',
+      today: null,
       arena: null,
-      backtest: null,
-      evolution: null,
-      chart: null,
+      btChart: null,
       evoChart: null,
-      poolMain: new Set(),
-      danMain: new Set(),
-      poolBack: new Set(),
+      poolM: new Set(),
+      poolB: new Set(),
     };
 
-    const pad2 = n => String(n).padStart(2, '0');
-
-    function showToast(msg) {
+    const p2 = n => String(n).padStart(2, '0');
+    const toast = msg => {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
-    }
+      el._t = setTimeout(() => el.style.display = 'none', 2600);
+    };
 
-    function renderBalls(main, back, small = false) {
-      const cls = small ? 'ball ball-sm' : 'ball';
-      const mHtml = (main || []).map(x => `<span class="${cls} ball-main">${pad2(x)}</span>`).join('');
-      const bHtml = (back || []).map(x => `<span class="${cls} ball-back">${pad2(x)}</span>`).join('');
-      const bWrap = bHtml ? `<span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;"><span class="ball-sep">+</span>${bHtml}</span>` : '';
-      return `<span class="balls">${mHtml}${bWrap}</span>`;
-    }
+    const ballsHtml = (main, back, sm = false) => {
+      const c = sm ? 'ball ball-sm' : 'ball';
+      const mh = (main || []).map(x => `<span class="${c} ball-m">${p2(x)}</span>`).join('');
+      const bh = (back || []).length
+        ? `<span class="back-group"><span class="ball-plus">+</span>${back.map(x => `<span class="${c} ball-b">${p2(x)}</span>`).join('')}</span>`
+        : '';
+      return `<span class="balls">${mh}${bh}</span>`;
+    };
 
     async function api(url, opts = {}) {
       const res = await fetch(url, opts);
@@ -890,278 +828,299 @@
       return data;
     }
 
-    async function switchLottery(code) {
-      if (state.lottery === code) return;
-      state.lottery = code;
-      document.getElementById('btn-ssq').classList.toggle('active', code === 'ssq');
-      document.getElementById('btn-dlt').classList.toggle('active', code === 'dlt');
-      state.poolMain.clear();
-      state.danMain.clear();
-      state.poolBack.clear();
-      state.backtest = null;
-      state.evolution = null;
-      await Promise.all([loadOverview(), loadArena(), loadLocks()]);
-      if (state.tab === 'backtest') await runBacktest(false);
-      if (state.tab === 'evolution') await loadEvolution();
+    async function setLottery(code) {
+      if (S.lottery === code) return;
+      S.lottery = code;
+      document.getElementById('lot-ssq').classList.toggle('active', code === 'ssq');
+      document.getElementById('lot-dlt').classList.toggle('active', code === 'dlt');
+      S.arena = null;
+      S.poolM.clear();
+      S.poolB.clear();
+      await loadToday();
+      if (document.getElementById('drawer-arena').open) loadArenaDetail();
+      if (S.tab === 'records') {
+        S.recordView === 'live' ? loadLiveBoard() : loadBacktest(false);
+        if (document.getElementById('drawer-evo').open) loadEvo();
+      }
+      if (S.tab === 'tools') fillTodayPool(true);
     }
 
-    function switchTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === `sec-${tab}`));
-      if (tab === 'backtest' && !state.backtest) runBacktest(false);
-      if (tab === 'evolution') loadEvolution();
-      if (tab === 'locks') loadLocks();
+    function setTab(tab) {
+      S.tab = tab;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('active', sec.id === `sec-${tab}`));
+      if (tab === 'records') S.recordView === 'live' ? loadLiveBoard() : loadBacktest(false);
+      if (tab === 'tools' && S.poolM.size === 0) fillTodayPool(true);
     }
 
-    async function syncOfficial() {
+    async function setBudget(b) {
+      S.budget = b;
+      [10, 20, 40].forEach(x => document.getElementById(`b-${x}`).classList.toggle('active', x === b));
+      await loadToday();
+    }
+
+    async function syncNow() {
       const btn = document.getElementById('btn-sync');
       btn.disabled = true;
       btn.textContent = '同步中...';
       try {
-        const r = await api(`/api/sync?lottery=${state.lottery}&count=500`, { method: 'POST' });
-        showToast(`同步成功：共 ${r.total_in_db} 期，最新第 ${r.latest_issue} 期（自动结算 ${r.settled_locks} 条锁定）`);
-        state.backtest = null;
-        await Promise.all([loadOverview(), loadArena(), loadLocks()]);
+        const r = await api(`/api/sync?lottery=${S.lottery}&count=500`, { method: 'POST' });
+        toast(`已同步最新第 ${r.latest_issue} 期（自动结算 ${r.settled_locks} 条）`);
+        S.arena = null;
+        await loadToday();
+        if (S.tab === 'records' && S.recordView === 'live') loadLiveBoard();
       } catch (e) {
-        showToast('同步失败：' + e.message);
+        toast('同步失败：' + e.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '同步官方开奖';
+        btn.textContent = '同步开奖';
       }
     }
 
-    async function loadOverview() {
-      const w = document.getElementById('stat-window')?.value || 50;
-      const data = await api(`/api/overview?lottery=${state.lottery}&window=${w}`);
-      state.overview = data;
+    /* ============ 今日选号 ============ */
+    async function loadToday() {
+      const data = await api(`/api/today?lottery=${S.lottery}&budget=${S.budget}`);
+      S.today = data;
 
-      // 顶栏最新开奖
-      const lat = data.latest;
-      document.getElementById('latest-info').innerHTML =
-        `<span>最新第 <strong>${lat.issue}</strong> 期 (${lat.draw_date})</span> ${renderBalls(lat.main, lat.back, true)}`;
+      document.getElementById('top-latest').innerHTML =
+        `最新 <strong>${data.latest.issue}</strong> ${ballsHtml(data.latest.main, data.latest.back, true)}`;
 
-      // 默认过滤参数更新
-      document.getElementById('f-sum-min').value = data.config.default_sum_range[0];
-      document.getElementById('f-sum-max').value = data.config.default_sum_range[1];
-      document.getElementById('f-span-min').value = data.config.default_span_range[0];
-      document.getElementById('f-span-max').value = data.config.default_span_range[1];
+      document.getElementById('t-eyebrow').textContent = data.plan.mode_name;
+      document.getElementById('t-title').textContent =
+        `${data.name} 第 ${data.target_issue} 期 · 共 ${data.plan.ticket_count} 注（¥${data.plan.cost}）`;
+      document.getElementById('t-sub').textContent = data.plan.strategy_reason;
 
-      // 随机性体检
-      const rt = data.randomness_test;
-      document.getElementById('rand-verdict').textContent = rt.verdict;
-      document.getElementById('stat-kpis').innerHTML = `
-        <div class="kpi"><div class="kpi-label">本地真实样本</div><div class="kpi-val">${data.total_draws} 期</div></div>
-        <div class="kpi"><div class="kpi-label">主区卡方均匀检验</div><div class="kpi-val" style="color:${rt.main_p > 0.05 ? 'var(--green)' : 'var(--amber)'}">p = ${rt.main_p}</div></div>
-        <div class="kpi"><div class="kpi-label">后区卡方均匀检验</div><div class="kpi-val" style="color:${rt.back_p > 0.05 ? 'var(--green)' : 'var(--amber)'}">p = ${rt.back_p}</div></div>
-        <div class="kpi"><div class="kpi-label">历史平均和值</div><div class="kpi-val">${data.summary.avg_sum} ± ${data.summary.std_sum}</div></div>
-        <div class="kpi"><div class="kpi-label">历史平均跨度</div><div class="kpi-val">${data.summary.avg_span}</div></div>
-      `;
-
-      // 热力矩阵
-      document.getElementById('main-heat-grid').innerHTML = data.main_stats.map(s => `
-        <div class="heat-cell ${s.temp} ${s.in_latest ? 'in-latest' : ''}">
-          <div class="heat-num">${pad2(s.num)}</div>
-          <div class="heat-meta">${s.freq}次 · 遗${s.current_omission}</div>
+      const listEl = document.getElementById('t-tickets');
+      listEl.innerHTML = data.plan.tickets.map((t, i) => `
+        <div class="ticket-row">
+          <div class="ticket-left">
+            <span class="ticket-idx">#${i + 1}</span>
+            ${ballsHtml(t.main, t.back)}
+          </div>
+          <div class="ticket-meta">
+            ${t.source && t.source !== '正交防撞' && t.source !== '正交扩展' ? `<span class="badge">${t.source}</span>` : ''}
+            <span class="badge ${t.unpopular_score >= 80 ? 'badge-good' : ''}">避撞 ${t.unpopular_score}</span>
+          </div>
         </div>
       `).join('');
 
-      document.getElementById('back-heat-grid').innerHTML = data.back_stats.map(s => `
-        <div class="heat-cell ${s.temp} ${s.in_latest ? 'in-latest' : ''}">
-          <div class="heat-num" style="color:#93c5fd">${pad2(s.num)}</div>
-          <div class="heat-meta">${s.freq}次 · 遗${s.current_omission}</div>
-        </div>
-      `).join('');
+      document.getElementById('t-coverage').textContent =
+        `本组覆盖：${data.plan.uniq_main} 个主球 + ${data.plan.uniq_back} 个后球`;
+      document.getElementById('t-pool').textContent =
+        `12 码大底：${data.pool_main.map(p2).join(' ')}`;
 
-      renderPickers();
+      const lockBtn = document.getElementById('btn-lock');
+      lockBtn.textContent = data.is_locked ? '本期已锁定存证' : '锁定存证（参与对账）';
+      lockBtn.disabled = data.is_locked;
+
+      // 上期开奖 & 对账
+      document.getElementById('last-date').textContent = data.latest.draw_date;
+      document.getElementById('last-balls').innerHTML = ballsHtml(data.latest.main, data.latest.back, true);
+      const ls = data.last_settled;
+      const sum = data.ledger_summary;
+      document.getElementById('last-result').textContent = ls
+        ? `上期第 ${ls.target_issue} 期锁定结果：${ls.best_prize_name}（奖金 ¥${ls.total_prize} / ¥${ls.total_cost}）。累计已结 ${sum.settled_count} 期，中奖 ${sum.win_count} 期。`
+        : `目前实盘累计已结算 ${sum.settled_count} 期；点上方「锁定存证」后，开奖自动记真实成绩。`;
+
+      // 防撞体检
+      const score = data.plan.avg_unpopular;
+      const bEl = document.getElementById('unpop-badge');
+      bEl.textContent = `${score} 分`;
+      bEl.className = `badge ${score >= 78 ? 'badge-good' : 'badge-warn'}`;
+      document.getElementById('unpop-bar').style.width = `${Math.min(100, score)}%`;
+      document.getElementById('unpop-desc').textContent =
+        (data.unpopular_tips && data.unpopular_tips.length)
+          ? data.unpopular_tips.slice(0, 2).join('；')
+          : '已避开大众扎堆的生日区间、等差数列与投注单斜线图案。';
+
+      if (S.poolM.size === 0) fillTodayPool(true);
     }
 
-    async function loadArena() {
-      const data = await api(`/api/arena?lottery=${state.lottery}&n_tickets=5`);
-      state.arena = data;
-
-      document.getElementById('arena-title').textContent =
-        `${data.name} 第 ${data.target_issue} 期（预计 ${data.target_date}）· ${data.contestants.length} 位跨界流派选手`;
-      document.getElementById('arena-consensus').innerHTML =
-        renderBalls(data.consensus.top_main.slice(0, 12), data.consensus.top_back.slice(0, 3), true);
-
-      if (state.poolMain.size === 0) {
-        data.consensus.top_main.slice(0, 10).forEach(x => state.poolMain.add(x));
-        data.consensus.top_back.slice(0, 2).forEach(x => state.poolBack.add(x));
-        renderPickers();
+    async function copyPlan() {
+      if (!S.today) return;
+      try {
+        await navigator.clipboard.writeText(S.today.plan.copy_text);
+        toast(`已复制 ${S.today.plan.ticket_count} 注号码，直接发微信或照着买`);
+      } catch {
+        toast('浏览器不支持自动复制，请手动长按复制');
       }
-      renderArenaCards();
     }
 
-    function filterGroup(grp, btn) {
-      state.groupFilter = grp;
-      document.querySelectorAll('#group-filters .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderArenaCards();
-    }
-
-    function renderArenaCards() {
-      if (!state.arena) return;
-      const list = state.arena.contestants.filter(c => state.groupFilter === 'ALL' || c.group === state.groupFilter);
-      const grid = document.getElementById('arena-grid');
-      grid.innerHTML = list.map(c => {
-        const unpopCls = c.avg_unpopular >= 76 ? 'tag-good' : (c.avg_unpopular >= 65 ? '' : 'tag-warn');
-        const ticketsHtml = c.tickets.slice(0, 3).map((t, i) => `
-          <div class="ticket-row">
-            <span class="dim">#${i + 1}</span>
-            ${renderBalls(t.main, t.back, true)}
-            <span class="dim" title="反热门防撞号评分">避撞 ${t.unpopular_score}</span>
-          </div>
-        `).join('');
-
-        return `
-          <div class="contestant-card">
-            <div class="contestant-top">
-              <div>
-                <div class="contestant-name">
-                  <span class="dot" style="background:${c.color}"></span>
-                  <span>${c.name}</span>
-                </div>
-                <div class="dim" style="margin-top:2px;">${c.tagline}</div>
-              </div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
-                <span class="tag">${c.group}</span>
-                <span class="tag ${unpopCls}">避撞 ${c.avg_unpopular}</span>
-              </div>
-            </div>
-
-            <div class="rationale-box">${c.rationale}</div>
-
-            <div class="ticket-list">${ticketsHtml}</div>
-
-            <div class="pool-strip">
-              <div class="dim">${c.tiers[0].label}：</div>
-              ${renderBalls(c.pool_main, c.pool_back, true)}
-            </div>
-
-            <div class="card-actions">
-              <button class="btn btn-ghost btn-sm" onclick="sendToTool('${c.id}', 'wheel')">导入旋转矩阵缩水</button>
-              <button class="btn btn-ghost btn-sm" onclick="sendToTool('${c.id}', 'hit')">查首注历史命中</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function sendToTool(strategyId, mode) {
-      const c = state.arena?.contestants.find(x => x.id === strategyId);
-      if (!c) return;
-      state.poolMain.clear();
-      state.danMain.clear();
-      state.poolBack.clear();
-
-      if (mode === 'wheel') {
-        c.pool_main.forEach(x => state.poolMain.add(x));
-        c.pool_back.slice(0, 2).forEach(x => state.poolBack.add(x));
-      } else {
-        c.tickets[0].main.forEach(x => state.poolMain.add(x));
-        c.tickets[0].back.forEach(x => state.poolBack.add(x));
-      }
-      renderPickers();
-      switchTab('tools');
-      const idx = mode === 'wheel' ? 0 : 2;
-      const pills = document.querySelectorAll('#sec-tools .filter-pills .pill');
-      if (pills[idx]) switchToolMode(mode, pills[idx]);
-      if (mode === 'wheel') runWheel();
-      if (mode === 'hit') runHitCheck();
-      showToast(`已将「${c.name}」号码导入工具箱`);
-    }
-
-    async function lockAllArena() {
-      const btn = document.getElementById('btn-lock-all');
+    async function lockCurrent() {
+      const btn = document.getElementById('btn-lock');
       btn.disabled = true;
       try {
         const res = await api('/api/locks/lock-arena', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lottery: state.lottery }),
+          body: JSON.stringify({ lottery: S.lottery, strategy_ids: ['evolved_champion', 'pure_random'] }),
         });
-        showToast(`第 ${res.target_issue} 期已锁定 ${res.locked_new} 位选手（${res.skipped_existing} 位已存在保持不可篡改）`);
-        loadLocks();
+        toast(`第 ${res.target_issue} 期已锁定（含纯随机对照），开奖后自动对账`);
+        await loadToday();
       } catch (e) {
-        showToast('锁定失败：' + e.message);
-      } finally {
+        toast('锁定失败：' + e.message);
         btn.disabled = false;
       }
     }
 
-    async function runBacktest(force = false) {
-      const btn = document.getElementById('btn-run-bt');
-      const periods = document.getElementById('bt-periods').value;
-      btn.disabled = true;
-      btn.textContent = '滚动回测计算中...';
+    function openInTools() {
+      fillTodayPool(true);
+      setTab('tools');
+      setToolMode('wheel');
+    }
+
+    /* 各流派折叠抽屉 */
+    async function loadArenaDetail() {
+      if (!S.arena) {
+        S.arena = await api(`/api/arena?lottery=${S.lottery}&n_tickets=3`);
+      }
+      renderArenaMini();
+    }
+
+    function setArenaScope(scope) {
+      S.arenaScope = scope;
+      document.getElementById('ar-elite').classList.toggle('active', scope === 'elite');
+      document.getElementById('ar-all').classList.toggle('active', scope === 'all');
+      renderArenaMini();
+    }
+
+    function renderArenaMini() {
+      if (!S.arena) return;
+      const eliteSet = new Set(S.today?.elite_core_ids || []);
+      const list = S.arena.contestants.filter(c =>
+        S.arenaScope === 'all' || eliteSet.has(c.id) || c.id === 'evolved_champion' || c.id === 'pure_random'
+      );
+      document.getElementById('arena-mini-grid').innerHTML = list.map(c => `
+        <div class="mini-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13.5px;">${c.name}</strong>
+            <span class="badge">${c.group}</span>
+          </div>
+          <div style="margin-bottom:6px;">${ballsHtml(c.tickets[0].main, c.tickets[0].back, true)}</div>
+          <div class="dim" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>避撞 ${c.avg_unpopular}</span>
+            <button class="btn btn-text" style="padding:2px 6px;" onclick="usePool(${JSON.stringify(c.pool_main)}, ${JSON.stringify(c.pool_back.slice(0,2))})">用它的12码缩水</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadLLM(force = false) {
+      const box = document.getElementById('llm-box');
+      box.style.display = 'block';
+      box.innerHTML = '<div class="mini-card muted">正在查询真实大模型交卷状态...</div>';
       try {
-        const data = await api(`/api/backtest?lottery=${state.lottery}&periods=${periods}&n_tickets=5&force=${force}`);
-        state.backtest = data;
-        renderBacktest(data);
+        const res = await api(`/api/llm/predict?lottery=${S.lottery}&force=${force}`);
+        if (!res.configured) {
+          box.innerHTML = `<div class="mini-card"><strong style="font-size:13px;">真实大模型选手（未启用）</strong><div class="dim" style="margin-top:4px;">${res.rationale}</div></div>`;
+          return;
+        }
+        if (!res.ok) {
+          box.innerHTML = `<div class="mini-card"><strong style="font-size:13px;color:var(--amber);">${res.name}</strong><div class="dim" style="margin-top:4px;">${res.rationale}</div></div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="mini-card" style="border-color:rgba(99,102,241,0.4);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>${res.name}</strong>
+              <span class="badge badge-good">避撞 ${res.avg_unpopular}</span>
+            </div>
+            <div class="dim" style="margin-bottom:8px;">${res.rationale}</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              ${res.tickets.map(t => ballsHtml(t.main, t.back, true)).join('')}
+            </div>
+          </div>
+        `;
       } catch (e) {
-        showToast('回测失败：' + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '运行严格滚动回测';
+        box.innerHTML = `<div class="mini-card dim">读取失败：${e.message}</div>`;
       }
     }
 
-    function renderBacktest(data) {
-      document.getElementById('bt-meta').textContent =
-        `回测区间：第 ${data.issue_range} 期（${data.date_range}，共 ${data.periods} 期 × 每期 5 注），耗时 ${data.elapsed_sec}s`;
-      document.getElementById('bt-theo-tip').textContent =
-        `纯随机理论 ${data.theoretical.pool_label} 主区均中 = ${data.theoretical.expected_pool_main_hits} 个（p < 0.05 才算统计显著偏离）`;
+    /* ============ 真实战绩（双榜） ============ */
+    function setRecordView(v) {
+      S.recordView = v;
+      document.getElementById('rec-live').classList.toggle('active', v === 'live');
+      document.getElementById('rec-bt').classList.toggle('active', v === 'bt');
+      document.getElementById('view-live').style.display = v === 'live' ? 'block' : 'none';
+      document.getElementById('view-bt').style.display = v === 'bt' ? 'block' : 'none';
+      document.getElementById('rec-action').textContent = v === 'live' ? '同步开奖并自动对账' : '重跑滚动回测';
+      if (v === 'live') loadLiveBoard();
+      else loadBacktest(false);
+    }
 
-      const top1 = data.leaderboard[0];
-      const rnd = data.leaderboard.find(x => x.id === 'pure_random');
-      const bestPool = [...data.leaderboard].sort((a, b) => b.avg_pool_main_hits - a.avg_pool_main_hits)[0];
-      const beatRndCount = data.leaderboard.filter(x => x.id !== 'pure_random' && x.total_prize > (rnd?.total_prize || 0)).length;
+    function handleRecordAction() {
+      if (S.recordView === 'live') syncNow();
+      else loadBacktest(true);
+    }
 
-      document.getElementById('bt-kpis').innerHTML = `
-        <div class="kpi"><div class="kpi-label">本期回测 ROI 冠军</div><div class="kpi-val" style="font-size:17px">${top1.name}</div><div class="dim">奖金 ¥${top1.total_prize} / ROI ${top1.roi_pct}%</div></div>
-        <div class="kpi"><div class="kpi-label">12码大底选池王</div><div class="kpi-val" style="font-size:17px">${bestPool.name}</div><div class="dim">均中 ${bestPool.avg_pool_main_hits} 球 (p=${bestPool.p_value})</div></div>
-        <div class="kpi"><div class="kpi-label">照妖镜 · 纯随机表现</div><div class="kpi-val" style="font-size:17px">¥${rnd ? rnd.total_prize : 0}</div><div class="dim">ROI ${rnd ? rnd.roi_pct : 0}% · 均中 ${rnd ? rnd.avg_pool_main_hits : 0}</div></div>
-        <div class="kpi"><div class="kpi-label">跑赢纯随机的流派数</div><div class="kpi-val">${beatRndCount} / ${data.leaderboard.length - 1}</div><div class="dim">随机波动常态约为一半左右</div></div>
+    async function loadLiveBoard() {
+      const data = await api(`/api/locks/leaderboard?lottery=${S.lottery}`);
+      document.getElementById('live-pending').textContent =
+        data.pending_issues.length ? `待开奖期号：${data.pending_issues.join(', ')}` : '当前无待开奖';
+
+      document.getElementById('live-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">总锁定记录</div><div class="kpi-val">${data.total_locks} 条</div></div>
+        <div class="kpi"><div class="kpi-label">已结算对账</div><div class="kpi-val">${data.settled_locks} 条</div></div>
+        <div class="kpi"><div class="kpi-label">待开奖期数</div><div class="kpi-val">${data.pending_issues.length} 期</div></div>
       `;
 
-      document.getElementById('bt-tbody').innerHTML = data.leaderboard.map(r => {
-        const sigTag = r.significant
-          ? `<span class="tag tag-warn">z=${r.z_score} / p=${r.p_value} *</span>`
-          : `<span class="dim">z=${r.z_score} / p=${r.p_value}</span>`;
-        const isRnd = r.id === 'pure_random';
-        return `
-          <tr style="${isRnd ? 'background:rgba(148,163,184,0.07)' : ''}">
-            <td><strong>#${r.rank}</strong></td>
-            <td><span class="dot" style="background:${r.color};margin-right:6px;"></span><strong>${r.name}</strong></td>
-            <td><span class="tag">${r.group}</span></td>
-            <td>¥${r.total_cost} / <strong style="color:#fff">¥${r.total_prize}</strong></td>
-            <td class="${r.roi_pct >= 0 ? 'num-pos' : 'num-neg'}">${r.roi_pct > 0 ? '+' : ''}${r.roi_pct}%</td>
-            <td>${r.win_rate_pct}% (${r.winning_draws}期)</td>
-            <td>${r.best_prize_name}</td>
-            <td><strong>${r.avg_pool_main_hits}</strong> <span class="dim">/ 蓝${r.avg_pool_back_hits}</span></td>
-            <td class="dim">${r.avg_log_loss ?? '--'}</td>
-            <td>${sigTag}</td>
-            <td>${r.avg_unpopular}</td>
-          </tr>
-        `;
-      }).join('');
+      const tbody = document.getElementById('live-tbody');
+      if (!data.leaderboard.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="muted">暂无已结算记录。锁定当期方案后，等真实开奖结算就会在这里生成真实未来战绩榜。</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.leaderboard.map(r => `
+        <tr>
+          <td><strong>#${r.rank}</strong></td>
+          <td><strong>${r.strategy_name}</strong></td>
+          <td>${r.periods} 期</td>
+          <td>${r.win_rate_pct}%</td>
+          <td>¥${r.total_cost} → <strong style="color:#fff">¥${r.total_prize}</strong></td>
+          <td class="${r.roi_pct >= 0 ? 'pos' : 'neg'}">${r.roi_pct}%</td>
+          <td>${r.best_prize_name}</td>
+        </tr>
+      `).join('');
+    }
 
-      // Chart.js 资金曲线
+    function setBtScope(sc) {
+      S.btScope = sc;
+      document.getElementById('bt-elite').classList.toggle('active', sc === 'elite');
+      document.getElementById('bt-all').classList.toggle('active', sc === 'all');
+      loadBacktest(false);
+    }
+
+    async function loadBacktest(force = false) {
+      const periods = document.getElementById('bt-periods').value;
+      const data = await api(`/api/backtest?lottery=${S.lottery}&periods=${periods}&subset=${S.btScope}&force=${force}`);
+      document.getElementById('bt-meta').textContent =
+        `${data.issue_range}（${data.periods} 期）· 虚线为纯随机基准 · 理论12码期望 ${data.theoretical.expected_pool_main_hits}`;
+
+      document.getElementById('bt-tbody').innerHTML = data.leaderboard.map((r, i) => `
+        <tr style="${r.id === 'pure_random' ? 'background:rgba(148,163,184,0.06)' : ''}">
+          <td><strong>#${i + 1}</strong></td>
+          <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.color};margin-right:6px;"></span><strong>${r.name}</strong></td>
+          <td>${r.win_rate_pct}%</td>
+          <td>¥${r.total_cost} → <strong style="color:#fff">¥${r.total_prize}</strong></td>
+          <td class="${r.roi_pct >= 0 ? 'pos' : 'neg'}">${r.roi_pct}%</td>
+          <td>${r.avg_pool_main_hits}</td>
+          <td class="dim">${r.avg_log_loss ?? '--'}</td>
+        </tr>
+      `).join('');
+
       if (window.Chart) {
-        const ctx = document.getElementById('equity-chart').getContext('2d');
-        if (state.chart) state.chart.destroy();
-        state.chart = new Chart(ctx, {
+        const ctx = document.getElementById('bt-chart').getContext('2d');
+        if (S.btChart) S.btChart.destroy();
+        S.btChart = new Chart(ctx, {
           type: 'line',
           data: {
             labels: data.issues,
-            datasets: data.leaderboard.map(r => ({
+            datasets: data.leaderboard.map((r, i) => ({
               label: r.name,
               data: r.equity_curve,
               borderColor: r.color,
               backgroundColor: 'transparent',
-              borderWidth: r.id === 'pure_random' ? 2.5 : (r.rank <= 3 ? 2.2 : 1.3),
-              borderDash: r.id === 'pure_random' ? [6, 4] : [],
+              borderWidth: r.id === 'pure_random' || r.id === 'evolved_champion' ? 2.4 : (i < 2 ? 1.8 : 1.1),
+              borderDash: r.id === 'pure_random' ? [5, 4] : [],
               pointRadius: 0,
               tension: 0.2,
             })),
@@ -1169,392 +1128,46 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { color: '#94a3b8', boxWidth: 12, font: { size: 11 } },
-              },
-              tooltip: {
-                backgroundColor: '#0f172a',
-                borderColor: 'rgba(148,163,184,0.25)',
-                borderWidth: 1,
-              },
-            },
+            plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', boxWidth: 10, font: { size: 11 } } } },
             scales: {
-              x: { ticks: { color: '#64748b', maxTicksLimit: 12 }, grid: { color: 'rgba(148,163,184,0.06)' } },
-              y: {
-                ticks: { color: '#64748b', callback: v => '¥' + v },
-                grid: { color: 'rgba(148,163,184,0.08)' },
-              },
+              x: { ticks: { color: '#64748b', maxTicksLimit: 10 }, grid: { color: 'rgba(148,163,184,0.05)' } },
+              y: { ticks: { color: '#64748b', callback: v => '¥' + v }, grid: { color: 'rgba(148,163,184,0.08)' } },
             },
           },
         });
       }
     }
 
-    /* 工具箱选球逻辑 */
-    function renderPickers() {
-      if (!state.overview) return;
-      const cfg = state.overview.config;
-      const mainBox = document.getElementById('picker-main');
-      const backBox = document.getElementById('picker-back');
-
-      let mHtml = '';
-      for (let i = 1; i <= cfg.main_max; i++) {
-        const cls = state.danMain.has(i) ? 'sel-dan' : (state.poolMain.has(i) ? 'sel-main' : '');
-        mHtml += `<button class="pick-ball ${cls}" onclick="toggleMainBall(${i}, event)">${pad2(i)}</button>`;
-      }
-      mainBox.innerHTML = mHtml;
-
-      let bHtml = '';
-      for (let i = 1; i <= cfg.back_max; i++) {
-        const cls = state.poolBack.has(i) ? 'sel-back' : '';
-        bHtml += `<button class="pick-ball ${cls}" onclick="toggleBackBall(${i})">${pad2(i)}</button>`;
-      }
-      backBox.innerHTML = bHtml;
-
-      document.getElementById('sel-main-cnt').textContent = state.poolMain.size;
-      document.getElementById('sel-back-cnt').textContent = state.poolBack.size;
-    }
-
-    function toggleMainBall(num, ev) {
-      if (ev.shiftKey) {
-        if (state.danMain.has(num)) {
-          state.danMain.delete(num);
-        } else {
-          state.poolMain.add(num);
-          state.danMain.add(num);
-        }
-      } else {
-        if (state.poolMain.has(num)) {
-          state.poolMain.delete(num);
-          state.danMain.delete(num);
-        } else {
-          state.poolMain.add(num);
-        }
-      }
-      renderPickers();
-    }
-
-    function toggleBackBall(num) {
-      if (state.poolBack.has(num)) state.poolBack.delete(num);
-      else state.poolBack.add(num);
-      renderPickers();
-    }
-
-    function fillConsensusPool() {
-      if (!state.arena) return;
-      state.poolMain = new Set(state.arena.consensus.top_main.slice(0, 12));
-      state.danMain.clear();
-      state.poolBack = new Set(state.arena.consensus.top_back.slice(0, 2));
-      renderPickers();
-    }
-
-    function fillRandomPool() {
-      if (!state.overview) return;
-      const cfg = state.overview.config;
-      state.poolMain.clear();
-      state.danMain.clear();
-      state.poolBack.clear();
-      while (state.poolMain.size < 10) state.poolMain.add(1 + Math.floor(Math.random() * cfg.main_max));
-      while (state.poolBack.size < Math.max(2, cfg.back_count)) state.poolBack.add(1 + Math.floor(Math.random() * cfg.back_max));
-      renderPickers();
-    }
-
-    function clearPool() {
-      state.poolMain.clear();
-      state.danMain.clear();
-      state.poolBack.clear();
-      renderPickers();
-    }
-
-    function switchToolMode(mode, btn) {
-      document.querySelectorAll('#sec-tools .filter-pills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tool-wheel').style.display = mode === 'wheel' ? 'block' : 'none';
-      document.getElementById('tool-filter').style.display = mode === 'filter' ? 'block' : 'none';
-      document.getElementById('tool-hit').style.display = mode === 'hit' ? 'block' : 'none';
-    }
-
-    async function runWheel() {
-      const box = document.getElementById('wheel-result');
-      try {
-        const res = await api('/api/tools/wheel', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            lottery: state.lottery,
-            pool_main: [...state.poolMain].sort((a, b) => a - b),
-            pool_back: [...state.poolBack].sort((a, b) => a - b),
-            guarantee_t: Number(document.getElementById('wheel-t').value),
-          }),
-        });
-        box.innerHTML = `
-          <div class="kpi-grid">
-            <div class="kpi"><div class="kpi-label">数学保底</div><div class="kpi-val">${res.guarantee}</div></div>
-            <div class="kpi"><div class="kpi-label">覆盖率校验</div><div class="kpi-val" style="color:var(--green)">${res.coverage_rate}%</div></div>
-            <div class="kpi"><div class="kpi-label">缩水注数 / 成本</div><div class="kpi-val">${res.wheel_count} 注 (¥${res.wheel_cost})</div></div>
-            <div class="kpi"><div class="kpi-label">相比全复式节省</div><div class="kpi-val" style="color:var(--green)">${res.saved_ratio}%</div><div class="dim">原全复式 ¥${res.full_cost}</div></div>
-          </div>
-          <div class="ticket-list">
-            ${res.tickets.map((t, i) => `
-              <div class="ticket-row">
-                <span class="dim">#${i + 1}</span>
-                ${renderBalls(t.main, t.back, true)}
-                <span class="dim">和${t.sum} · 跨${t.span} · AC${t.ac} · 避撞 ${t.unpopular_score}</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      } catch (e) {
-        box.innerHTML = `<div class="rationale-box" style="color:var(--rose)">${e.message}</div>`;
-      }
-    }
-
-    async function runFilter() {
-      const box = document.getElementById('filter-result');
-      try {
-        const res = await api('/api/tools/filter', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            lottery: state.lottery,
-            pool_main: [...state.poolMain].sort((a, b) => a - b),
-            pool_back: [...state.poolBack].sort((a, b) => a - b),
-            dan_main: [...state.danMain].sort((a, b) => a - b),
-            sum_min: Number(document.getElementById('f-sum-min').value),
-            sum_max: Number(document.getElementById('f-sum-max').value),
-            span_min: Number(document.getElementById('f-span-min').value),
-            span_max: Number(document.getElementById('f-span-max').value),
-            consec_rule: document.getElementById('f-consec').value,
-            min_unpopular: Number(document.getElementById('f-unpop').value),
-          }),
-        });
-        box.innerHTML = `
-          <div class="rationale-box" style="margin-bottom:10px;">
-            过滤前共 <strong>${res.total_before}</strong> 注 → 过滤后保留 <strong>${res.total_after}</strong> 注（留存率 ${res.keep_ratio}%），已按博弈论「反热门防撞号评分」降序排列：
-          </div>
-          <div class="ticket-list">
-            ${res.tickets.slice(0, 30).map((t, i) => `
-              <div class="ticket-row">
-                <span class="dim">#${i + 1}</span>
-                ${renderBalls(t.main, t.back, true)}
-                <span class="dim">和${t.sum} · 跨${t.span} · 奇${t.odd} · <strong style="color:var(--green)">避撞 ${t.unpopular_score} (${t.unpopular_level})</strong></span>
-              </div>
-            `).join('') || '<div class="muted">没有组合满足当前严苛条件，请放宽范围。</div>'}
-          </div>
-        `;
-      } catch (e) {
-        box.innerHTML = `<div class="rationale-box" style="color:var(--rose)">${e.message}</div>`;
-      }
-    }
-
-    async function runHitCheck() {
-      const box = document.getElementById('hit-result');
-      try {
-        const res = await api('/api/tools/hit-check', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            lottery: state.lottery,
-            pool_main: [...state.poolMain].sort((a, b) => a - b),
-            pool_back: [...state.poolBack].sort((a, b) => a - b),
-            recent_n: Number(document.getElementById('hit-recent').value),
-          }),
-        });
-        const breakdown = Object.entries(res.prize_breakdown).map(([k, v]) => `${k} × ${v}`).join(' · ') || '历史未中奖';
-        const unpopReasons = res.unpopular.reasons.join('；');
-        box.innerHTML = `
-          <div class="kpi-grid">
-            <div class="kpi"><div class="kpi-label">回测期数 / 单期注数</div><div class="kpi-val">${res.checked_draws} 期 / ${res.tickets_per_draw} 注</div></div>
-            <div class="kpi"><div class="kpi-label">历史中奖期率</div><div class="kpi-val">${res.win_rate_pct}% (${res.winning_draws}期)</div></div>
-            <div class="kpi"><div class="kpi-label">总投入 / 总奖金</div><div class="kpi-val">¥${res.total_cost} / ¥${res.total_prize}</div></div>
-            <div class="kpi"><div class="kpi-label">防撞号博弈评分</div><div class="kpi-val" style="color:var(--green)">${res.unpopular.score} 分 (${res.unpopular.level})</div></div>
-          </div>
-          <div class="rationale-box" style="margin-bottom:10px;">
-            <div><strong>奖级明细：</strong>${breakdown}</div>
-            <div style="margin-top:4px;"><strong>博弈防撞点评：</strong>${unpopReasons || '常规均衡分布'}</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>期号</th><th>开奖日期</th><th>真实开奖号码</th><th>命中数</th><th>最高奖级</th><th>当期奖金</th></tr></thead>
-              <tbody>
-                ${res.top_hits.slice(0, 15).map(h => `
-                  <tr>
-                    <td>${h.issue}</td>
-                    <td>${h.draw_date}</td>
-                    <td>${renderBalls(h.actual_main, h.actual_back, true)}</td>
-                    <td>${h.main_hits}+${h.back_hits}</td>
-                    <td><strong>${h.best_prize}</strong></td>
-                    <td class="num-pos">¥${h.draw_prize}</td>
-                  </tr>
-                `).join('') || '<tr><td colspan="6" class="muted">暂无中奖命中记录</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        `;
-      } catch (e) {
-        box.innerHTML = `<div class="rationale-box" style="color:var(--rose)">${e.message}</div>`;
-      }
-    }
-
-    async function loadLocks() {
-      const data = await api(`/api/locks?lottery=${state.lottery}`);
-      const tbody = document.getElementById('locks-tbody');
-      if (!data.locks.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="muted">暂无锁定记录，可前往「多流派竞技场」点击右上角一键锁定当期预测。</td></tr>';
-        return;
-      }
-      tbody.innerHTML = data.locks.map(l => {
-        const t0 = l.tickets[0] || { main: [], back: [] };
-        const statusTag = l.settled
-          ? '<span class="tag tag-good">已结算</span>'
-          : '<span class="tag tag-warn">待开奖</span>';
-        return `
-          <tr>
-            <td><strong>${l.target_issue}</strong></td>
-            <td><strong>${l.strategy_name}</strong> <span class="tag">${l.group_name}</span></td>
-            <td class="dim">${l.locked_at}</td>
-            <td>${statusTag}</td>
-            <td>${renderBalls(t0.main, t0.back, true)}</td>
-            <td>${l.settled ? `${l.pool_main_hits}+${l.pool_back_hits}` : '--'}</td>
-            <td>${l.settled ? l.best_prize_name : '--'}</td>
-            <td>${l.settled ? `<strong>¥${l.total_prize}</strong> / ¥${l.total_cost}` : `¥0 / ¥${l.total_cost}`}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function syncAndRefreshLocks() {
-      await syncOfficial();
-      await loadLocks();
-    }
-
-    /* 进化实验室逻辑 */
-    async function loadEvolution() {
-      try {
-        const data = await api(`/api/evolution/status?lottery=${state.lottery}`);
-        state.evolution = data;
-        renderEvolution(data);
-      } catch (e) {
-        showToast('加载进化状态失败：' + e.message);
-      }
-    }
-
-    async function runEvolution(gens = 1) {
-      const b1 = document.getElementById('btn-evo-1');
-      const b3 = document.getElementById('btn-evo-3');
-      b1.disabled = true;
-      b3.disabled = true;
-      b1.textContent = `正在进化 ${gens} 代...`;
-      try {
-        const data = await api('/api/evolution/run', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lottery: state.lottery, generations: gens, train_periods: 90, oos_periods: 60 }),
-        });
-        state.evolution = data;
-        state.backtest = null;
-        renderEvolution(data);
-        loadArena();
-        showToast(`进化完成（耗时 ${data.elapsed_sec}s），当前共 ${data.total_generations} 代记录`);
-      } catch (e) {
-        showToast('进化失败：' + e.message);
-      } finally {
-        b1.disabled = false;
-        b3.disabled = false;
-        b1.textContent = '进化下一代 (+1 Gen)';
-      }
-    }
-
-    async function resetEvolution() {
-      await api(`/api/evolution/reset?lottery=${state.lottery}`, { method: 'POST' });
-      state.backtest = null;
-      showToast('已清空当前彩种的进化基因库');
-      await loadEvolution();
-      await loadArena();
-    }
-
-    function renderEvolution(data) {
-      const champ = data.active_champion;
+    /* 进化实验室（折叠） */
+    async function loadEvo() {
+      const data = await api(`/api/evolution/status?lottery=${S.lottery}`);
       const hist = data.history || [];
-      const gen0 = hist.find(h => h.generation === 0);
-      const promotedCnt = hist.filter(h => h.promoted).length;
+      const champ = data.active_champion;
+      document.getElementById('evo-meta').textContent = champ
+        ? `现役冠军 Gen-${champ.generation}（共 ${hist.length} 代 · 样本外中奖期率 ${champ.oos_win_rate}%）`
+        : '点击右侧按钮启动第 1 代进化。';
 
-      document.getElementById('evo-kpis').innerHTML = champ ? `
-        <div class="kpi"><div class="kpi-label">现役冠军代数</div><div class="kpi-val" style="color:#fda4af">Gen-${champ.generation}</div><div class="dim">累计已进化 ${hist.length} 代（晋升 ${promotedCnt} 次）</div></div>
-        <div class="kpi"><div class="kpi-label">样本外盲测 ROI</div><div class="kpi-val" style="color:${champ.oos_roi >= 0 ? 'var(--green)' : 'var(--amber)'}">${champ.oos_roi}%</div><div class="dim">对比 Gen-0 基线：${gen0 ? gen0.oos_roi + '%' : '--'}</div></div>
-        <div class="kpi"><div class="kpi-label">样本外中奖期率</div><div class="kpi-val" style="color:var(--green)">${champ.oos_win_rate}%</div><div class="dim">次模正交分散 5 注实测</div></div>
-        <div class="kpi"><div class="kpi-label">样本外 12 码均中</div><div class="kpi-val">${champ.oos_pool_hits} 球</div><div class="dim">对比 Gen-0：${gen0 ? gen0.oos_pool_hits : '--'} 球</div></div>
-      ` : `
-        <div class="kpi"><div class="kpi-label">当前状态</div><div class="kpi-val" style="font-size:16px">尚未启动进化</div><div class="dim">点击右上角按钮初始化 Gen-0 并开始迭代</div></div>
-      `;
+      document.getElementById('evo-tbody').innerHTML = [...hist].reverse().map(h => `
+        <tr>
+          <td><strong>Gen-${h.generation}</strong></td>
+          <td>${h.promoted ? '<span class="badge badge-good">晋升</span>' : '<span class="badge badge-warn">拦截过拟合</span>'}</td>
+          <td>${h.train_roi}%</td>
+          <td class="${h.oos_roi >= 0 ? 'pos' : 'neg'}">${h.oos_roi}%</td>
+          <td>${h.oos_win_rate}%</td>
+          <td class="dim" style="white-space:normal;max-width:300px;">${h.notes}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="muted">暂无进化记录</td></tr>';
 
-      // 现役冠军参数与权重条
-      if (champ) {
-        const g = champ.genome;
-        document.getElementById('evo-params-meta').textContent =
-          `收缩=${g.prior_shrink} · 多样性=${g.diversity_weight} · 温度=${g.temp_main} · 纠偏=${g.feedback_gain}`;
-        document.getElementById('evo-weights-bars').innerHTML = (data.champion_weights || []).slice(0, 16).map(item => `
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
-            <span style="width:158px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.name}</span>
-            <div style="flex:1;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;">
-              <div style="width:${Math.min(100, item.pct * 2.8)}%;height:100%;background:linear-gradient(90deg, #6366f1, #ec4899);border-radius:999px;"></div>
-            </div>
-            <span style="width:42px;text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600;">${item.pct}%</span>
-          </div>
-        `).join('');
-      } else {
-        document.getElementById('evo-params-meta').textContent = '待生成';
-        document.getElementById('evo-weights-bars').innerHTML = '<div class="muted">运行第 1 代进化后将展示各流派话语权进化结果。</div>';
-      }
-
-      // 代际日志表
-      const tbody = document.getElementById('evo-tbody');
-      if (!hist.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="muted">尚无进化记录，点击右上角「进化下一代」开始第 1 次迭代。</td></tr>';
-      } else {
-        tbody.innerHTML = [...hist].reverse().map(h => `
-          <tr>
-            <td><strong>Gen-${h.generation}</strong></td>
-            <td>${h.promoted ? '<span class="tag tag-good">晋升现役冠军</span>' : '<span class="tag tag-bad">过拟合拦截</span>'}</td>
-            <td>${h.train_roi}% <span class="dim">(${h.train_score.toFixed(3)})</span></td>
-            <td class="${h.oos_roi >= 0 ? 'num-pos' : 'num-neg'}">${h.oos_roi}%</td>
-            <td><strong>${h.oos_win_rate}%</strong></td>
-            <td>${h.oos_pool_hits}</td>
-            <td class="dim">${h.oos_log_loss}</td>
-            <td style="white-space:normal;min-width:260px;font-size:12px;color:var(--text-secondary);">${h.notes}</td>
-          </tr>
-        `).join('');
-      }
-
-      // 双轨进化折线图
       if (window.Chart && hist.length) {
         const ctx = document.getElementById('evo-chart').getContext('2d');
-        if (state.evoChart) state.evoChart.destroy();
-        state.evoChart = new Chart(ctx, {
+        if (S.evoChart) S.evoChart.destroy();
+        S.evoChart = new Chart(ctx, {
           type: 'line',
           data: {
-            labels: hist.map(h => `Gen-${h.generation}`),
+            labels: hist.map(h => `G${h.generation}`),
             datasets: [
-              {
-                label: '训练窗综合分 (In-Sample)',
-                data: hist.map(h => h.train_score),
-                borderColor: '#94a3b8',
-                borderDash: [5, 4],
-                borderWidth: 1.8,
-                tension: 0.2,
-              },
-              {
-                label: '样本外盲测综合分 (Out-of-Sample)',
-                data: hist.map(h => h.oos_score),
-                borderColor: '#f43f5e',
-                backgroundColor: 'rgba(244,63,94,0.12)',
-                fill: true,
-                borderWidth: 2.5,
-                tension: 0.2,
-              },
+              { label: '训练窗综合分', data: hist.map(h => h.train_score), borderColor: '#64748b', borderDash: [4, 4], tension: 0.2 },
+              { label: '样本外盲测分', data: hist.map(h => h.oos_score), borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.12)', fill: true, tension: 0.2 },
             ],
           },
           options: {
@@ -1562,7 +1175,7 @@
             maintainAspectRatio: false,
             plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 } } } },
             scales: {
-              x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.06)' } },
+              x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.05)' } },
               y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.08)' } },
             },
           },
@@ -1570,14 +1183,153 @@
       }
     }
 
-    // 初始加载
-    (async function init() {
+    async function runEvo1() {
+      const btn = document.getElementById('btn-evo');
+      btn.disabled = true;
+      btn.textContent = '进化计算中...';
       try {
-        await Promise.all([loadOverview(), loadArena(), loadLocks()]);
+        await api('/api/evolution/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lottery: S.lottery, generations: 1, train_periods: 90, oos_periods: 60 }),
+        });
+        toast('已完成新一轮进化');
+        await loadEvo();
       } catch (e) {
-        showToast('初始化失败：' + e.message);
+        toast('进化失败：' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '进化下一代 (+1 Gen)';
       }
-    })();
+    }
+
+    /* ============ 实用工具 ============ */
+    function renderPickers() {
+      const cfg = S.today?.config;
+      if (!cfg) return;
+      let mh = '';
+      for (let i = 1; i <= cfg.main_max; i++) {
+        mh += `<button class="pick ${S.poolM.has(i) ? 'on-m' : ''}" onclick="toggleM(${i})">${p2(i)}</button>`;
+      }
+      let bh = '';
+      for (let i = 1; i <= cfg.back_max; i++) {
+        bh += `<button class="pick ${S.poolB.has(i) ? 'on-b' : ''}" onclick="toggleB(${i})">${p2(i)}</button>`;
+      }
+      document.getElementById('picker-m').innerHTML = mh;
+      document.getElementById('picker-b').innerHTML = bh;
+      document.getElementById('p-m-cnt').textContent = S.poolM.size;
+      document.getElementById('p-b-cnt').textContent = S.poolB.size;
+    }
+
+    const toggleM = n => { S.poolM.has(n) ? S.poolM.delete(n) : S.poolM.add(n); renderPickers(); };
+    const toggleB = n => { S.poolB.has(n) ? S.poolB.delete(n) : S.poolB.add(n); renderPickers(); };
+
+    function fillTodayPool(silent = false) {
+      if (!S.today) return;
+      S.poolM = new Set(S.today.pool_main.slice(0, 12));
+      S.poolB = new Set(S.today.pool_back.slice(0, 2));
+      renderPickers();
+      if (!silent) toast('已填入本期 12 码融合大底');
+    }
+
+    function fillRandomPool() {
+      const cfg = S.today?.config;
+      if (!cfg) return;
+      S.poolM.clear(); S.poolB.clear();
+      while (S.poolM.size < 10) S.poolM.add(1 + Math.floor(Math.random() * cfg.main_max));
+      while (S.poolB.size < 2) S.poolB.add(1 + Math.floor(Math.random() * cfg.back_max));
+      renderPickers();
+    }
+
+    function clearPool() { S.poolM.clear(); S.poolB.clear(); renderPickers(); }
+
+    function usePool(m, b) {
+      S.poolM = new Set(m);
+      S.poolB = new Set(b);
+      renderPickers();
+      setTab('tools');
+      setToolMode('wheel');
+      runCurrentTool();
+    }
+
+    function setToolMode(m) {
+      S.toolMode = m;
+      ['wheel', 'filter', 'hit'].forEach(x => {
+        document.getElementById(`tm-${x}`).classList.toggle('active', x === m);
+        document.getElementById(`tool-${x}`).style.display = x === m ? 'flex' : 'none';
+      });
+    }
+
+    async function runCurrentTool() {
+      const out = document.getElementById('tool-output');
+      const pm = [...S.poolM].sort((a, b) => a - b);
+      const pb = [...S.poolB].sort((a, b) => a - b);
+      try {
+        if (S.toolMode === 'wheel') {
+          const r = await api('/api/tools/wheel', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lottery: S.lottery, pool_main: pm, pool_back: pb, guarantee_t: Number(document.getElementById('w-t').value) }),
+          });
+          out.innerHTML = `
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-label">数学保底</div><div class="kpi-val">${r.guarantee}</div></div>
+              <div class="kpi"><div class="kpi-label">缩水成本</div><div class="kpi-val">¥${r.wheel_cost}</div><div class="dim">原复式 ¥${r.full_cost}</div></div>
+              <div class="kpi"><div class="kpi-label">省钱比例</div><div class="kpi-val pos">${r.saved_ratio}%</div></div>
+              <div class="kpi"><div class="kpi-label">覆盖率校验</div><div class="kpi-val pos">${r.coverage_rate}%</div></div>
+            </div>
+            <div class="ticket-list">${r.tickets.slice(0, 20).map((t, i) => `
+              <div class="ticket-row"><div class="ticket-left"><span class="ticket-idx">#${i + 1}</span>${ballsHtml(t.main, t.back, true)}</div><span class="badge">避撞 ${t.unpopular_score}</span></div>
+            `).join('')}</div>`;
+        } else if (S.toolMode === 'filter') {
+          const r = await api('/api/tools/filter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lottery: S.lottery, pool_main: pm, pool_back: pb,
+              consec_rule: document.getElementById('f-consec').value,
+              min_unpopular: Number(document.getElementById('f-unpop').value),
+            }),
+          });
+          out.innerHTML = `<div class="muted" style="margin-bottom:10px;">共 ${r.total_before} 注 → 筛出 <strong>${r.total_after}</strong> 注（按避撞分从高到低）：</div>
+            <div class="ticket-list">${r.tickets.slice(0, 15).map((t, i) => `
+              <div class="ticket-row"><div class="ticket-left"><span class="ticket-idx">#${i + 1}</span>${ballsHtml(t.main, t.back, true)}</div><span class="badge badge-good">避撞 ${t.unpopular_score}</span></div>
+            `).join('') || '<div class="dim">条件太严没有命中，可调低避撞分再试。</div>'}</div>`;
+        } else {
+          const r = await api('/api/tools/hit-check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lottery: S.lottery, pool_main: pm, pool_back: pb, recent_n: Number(document.getElementById('h-recent').value) }),
+          });
+          out.innerHTML = `
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-label">回测期数</div><div class="kpi-val">${r.checked_draws} 期</div></div>
+              <div class="kpi"><div class="kpi-label">中奖期率</div><div class="kpi-val">${r.win_rate_pct}%</div></div>
+              <div class="kpi"><div class="kpi-label">总投入 / 奖金</div><div class="kpi-val" style="font-size:16px;">¥${r.total_cost} / ¥${r.total_prize}</div></div>
+              <div class="kpi"><div class="kpi-label">避撞分</div><div class="kpi-val pos">${r.unpopular.score}</div></div>
+            </div>
+            <div class="dim">奖级明细：${Object.entries(r.prize_breakdown).map(([k, v]) => `${k}×${v}`).join(' · ') || '历史未中奖'}</div>`;
+        }
+      } catch (e) {
+        out.innerHTML = `<div class="muted" style="color:var(--amber);">${e.message}</div>`;
+      }
+    }
+
+    async function loadQuickStats() {
+      const d = await api(`/api/overview?lottery=${S.lottery}&window=50`);
+      const rt = d.randomness_test;
+      document.getElementById('stats-body').innerHTML = `
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-label">样本期数</div><div class="kpi-val">${d.total_draws} 期</div></div>
+          <div class="kpi"><div class="kpi-label">主区卡方检验</div><div class="kpi-val">p=${rt.main_p}</div></div>
+          <div class="kpi"><div class="kpi-label">后区卡方检验</div><div class="kpi-val">p=${rt.back_p}</div></div>
+          <div class="kpi"><div class="kpi-label">平均和值</div><div class="kpi-val">${d.summary.avg_sum}</div></div>
+        </div>
+        <div class="muted">${rt.verdict}</div>`;
+    }
+
+    // 启动加载
+    loadToday().catch(e => toast('加载失败：' + e.message));
   </script>
 </body>
 </html>

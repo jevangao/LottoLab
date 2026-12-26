@@ -6,8 +6,9 @@ import numpy as np
 
 from backend.backtester import run_live_arena, run_walk_forward_backtest
 from backend.config import LOTTERIES
-from backend.postprocess import filter_combinations, generate_covering_wheel, score_unpopular
-from backend.strategies import get_all_strategies
+from backend.llm_player import predict_with_llm
+from backend.postprocess import build_budget_plan, filter_combinations, generate_covering_wheel, score_unpopular
+from backend.strategies import ELITE_CORE_IDS, get_all_strategies
 
 
 def make_synthetic_draws(lottery: str, count: int = 120, seed: int = 42):
@@ -79,9 +80,28 @@ def main() -> None:
         unpop = score_unpopular(lot, draws[-1]["main"], draws[-1]["back"], draws[-2]["main"])
         assert 5 <= unpop["score"] <= 99
 
-        print(f"[OK] {lot.upper()} 19 strategies, arena, walk-forward backtest, wheel ({wheel['coverage_rate']}%), filter & unpopular check passed.")
+        # 5. v3.2 预算自适应方案 (10 / 20 / 40 元档) + 几何图案防撞检测
+        for budget, exp_n in ((10, 5), (20, 10), (40, 20)):
+            plan = build_budget_plan(
+                lot, budget, evo["main_probs"], evo["back_probs"], evo["pool_main"], evo["pool_back"], draws[-1]["main"]
+            )
+            assert plan["ticket_count"] == exp_n, f"{lot} budget={budget} expected {exp_n} tickets, got {plan['ticket_count']}"
+            assert plan["cost"] == budget
+            assert len(plan["copy_text"].splitlines()) == exp_n
 
-    print("[ALL PASSED] LottoLab v3.0 smoke tests succeeded.")
+        # 6. v3.2 竖列/斜线热门图案扣分校验
+        diag_nums = [1, 8, 15, 22, 29, 30] if lot == "ssq" else [1, 7, 13, 19, 25]
+        u_diag = score_unpopular(lot, diag_nums, [7][: cfg.back_count])
+        assert u_diag["score"] < 70, f"Expected geometric pattern penalty on {diag_nums}, got {u_diag['score']}"
+
+        # 7. v4.0 精锐核心组 & 大模型安全降级（无密钥不报错）
+        assert len(ELITE_CORE_IDS) == 8
+        llm_check = predict_with_llm(lot, "2099001", draws, n_tickets=5)
+        assert "configured" in llm_check and "tickets" in llm_check
+
+        print(f"[OK] {lot.upper()} 19 strategies, budget(10/20/40), pattern guard, elite-8, LLM fallback & wheel ({wheel['coverage_rate']}%) passed.")
+
+    print("[ALL PASSED] LottoLab v4.0 smoke tests succeeded.")
 
 
 if __name__ == "__main__":

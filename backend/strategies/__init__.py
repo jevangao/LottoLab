@@ -367,5 +367,18 @@ def get_all_strategies() -> List[BaseStrategy]:
     return base + [ensemble, evolved]
 
 
+# v4.0 精锐低冗余核心组（基于 1000 期相关性聚类 + 校准 Log-Loss + 运算速度精选的 8 派互补代表）
+ELITE_CORE_IDS = {
+    "seq_positional_nn",
+    "bigdata_gbdt",
+    "ml_rolling",
+    "markov_chain",
+    "omission_reversion",
+    "quantum_walk",
+    "rule_miner_mi",
+    "meihua_yishu",
+}
+
+
 def get_strategy_map() -> Dict[str, BaseStrategy]:
     return {s.id: s for s in get_all_strategies()}

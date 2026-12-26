@@ -20,10 +20,18 @@ from backend.database import (
 )
 from backend.evolution import get_evolution_status, run_evolution_step
 from backend.fetcher import sync_lottery
-from backend.postprocess import check_history_hits, filter_combinations, generate_covering_wheel, score_unpopular
+from backend.llm_player import get_llm_status, predict_with_llm
+from backend.postprocess import (
+    build_budget_plan,
+    check_history_hits,
+    filter_combinations,
+    generate_covering_wheel,
+    score_unpopular,
+)
 from backend.stats_engine import analyze_history
+from backend.strategies import ELITE_CORE_IDS
 
-app = FastAPI(title="LottoLab · 多流派彩票算法竞技场", version="1.0.0")
+app = FastAPI(title="LottoLab v4.0 · 省心选号与多流派实盘竞技场", version="4.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -102,11 +110,170 @@ def api_arena(lottery: str = Query("ssq"), n_tickets: int = Query(5, ge=1, le=10
     return run_live_arena(lottery, draws, n_tickets=n_tickets)
 
 
+@app.get("/api/today")
+def api_today(lottery: str = Query("ssq"), budget: int = Query(10)):
+    """v4.0 首页聚合接口：一键返回今日推荐方案（按预算自适应）、上期对账、防撞体检与大模型状态"""
+    _ensure_lottery(lottery)
+    draws = _ensure_data(lottery)
+    settle_pending_locks(lottery)
+
+    arena = run_live_arena(lottery, draws, n_tickets=5)
+    champion = next(c for c in arena["contestants"] if c["id"] == "evolved_champion")
+    pure_random = next(c for c in arena["contestants"] if c["id"] == "pure_random")
+
+    seed = int("".join(ch for ch in arena["target_issue"] if ch.isdigit()) or "2026")
+    plan = build_budget_plan(
+        lottery=lottery,
+        budget=budget,
+        main_probs=champion["main_probs"],
+        back_probs=champion["back_probs"],
+        pool_main=champion["pool_main"],
+        pool_back=champion["pool_back"],
+        latest_main=arena["latest_main"],
+        seed=seed,
+    )
+
+    locks = list_locks(lottery, limit=120)
+    champ_locks = [l for l in locks if l["strategy_id"] == "evolved_champion"]
+    last_settled = next((l for l in champ_locks if l["settled"]), None)
+    cur_locked = any(str(l["target_issue"]) == str(arena["target_issue"]) and l["strategy_id"] == "evolved_champion" for l in locks)
+
+    settled_all = [l for l in champ_locks if l["settled"]]
+    total_cost = sum(int(l["total_cost"]) for l in settled_all)
+    total_prize = sum(int(l["total_prize"]) for l in settled_all)
+    win_cnt = sum(1 for l in settled_all if int(l["total_prize"]) > 0)
+
+    # 汇总本期前 3 条防撞点评（去重）
+    reason_bag: List[str] = []
+    for tk in plan["tickets"]:
+        for r in tk.get("reasons", []):
+            if r not in reason_bag:
+                reason_bag.append(r)
+
+    cfg = LOTTERIES[lottery]
+    return {
+        "lottery": lottery,
+        "name": cfg.name,
+        "latest": {
+            "issue": arena["latest_issue"],
+            "draw_date": arena["latest_date"],
+            "main": arena["latest_main"],
+            "back": arena["latest_back"],
+        },
+        "target_issue": arena["target_issue"],
+        "target_date": arena["target_date"],
+        "is_locked": cur_locked,
+        "plan": plan,
+        "pool_main": champion["pool_main"],
+        "pool_back": champion["pool_back"],
+        "consensus_main": arena["consensus"]["top_main"][:12],
+        "consensus_back": arena["consensus"]["top_back"][:3],
+        "unpopular_tips": reason_bag[:4],
+        "pure_random_sample": pure_random["tickets"][0],
+        "last_settled": last_settled,
+        "ledger_summary": {
+            "settled_count": len(settled_all),
+            "win_count": win_cnt,
+            "total_cost": total_cost,
+            "total_prize": total_prize,
+            "net": total_prize - total_cost,
+        },
+        "llm_status": get_llm_status(),
+        "elite_core_ids": sorted(ELITE_CORE_IDS),
+        "config": {
+            "main_max": cfg.main_max,
+            "main_count": cfg.main_count,
+            "back_max": cfg.back_max,
+            "back_count": cfg.back_count,
+            "default_sum_range": list(cfg.default_sum_range),
+            "default_span_range": list(cfg.default_span_range),
+        },
+    }
+
+
+@app.get("/api/llm/predict")
+def api_llm_predict(lottery: str = Query("ssq"), force: bool = Query(False)):
+    _ensure_lottery(lottery)
+    draws = _ensure_data(lottery)
+    arena = run_live_arena(lottery, draws, n_tickets=5)
+    return predict_with_llm(lottery, arena["target_issue"], draws, n_tickets=5, force=force)
+
+
+@app.get("/api/locks/leaderboard")
+def api_locks_leaderboard(lottery: str = Query("ssq")):
+    """真实未来实盘锁定排行榜（严格区分于历史回测榜）"""
+    _ensure_lottery(lottery)
+    settle_pending_locks(lottery)
+    locks = list_locks(lottery, limit=500)
+    pending_issues = sorted({str(l["target_issue"]) for l in locks if not l["settled"]})
+
+    agg: Dict[str, Dict[str, Any]] = {}
+    for l in locks:
+        if not l["settled"]:
+            continue
+        sid = l["strategy_id"]
+        if sid not in agg:
+            agg[sid] = {
+                "strategy_id": sid,
+                "strategy_name": l["strategy_name"],
+                "group_name": l["group_name"],
+                "periods": 0,
+                "win_draws": 0,
+                "total_cost": 0,
+                "total_prize": 0,
+                "sum_pool_main": 0,
+                "sum_pool_back": 0,
+                "best_prize_level": 99,
+                "best_prize_name": "未中奖",
+            }
+        a = agg[sid]
+        a["periods"] += 1
+        cost = int(l["total_cost"])
+        prize = int(l["total_prize"])
+        a["total_cost"] += cost
+        a["total_prize"] += prize
+        a["sum_pool_main"] += int(l["pool_main_hits"])
+        a["sum_pool_back"] += int(l["pool_back_hits"])
+        if prize > 0:
+            a["win_draws"] += 1
+            lvl = int(l["best_prize_level"]) or 99
+            if lvl < a["best_prize_level"]:
+                a["best_prize_level"] = lvl
+                a["best_prize_name"] = l["best_prize_name"]
+
+    board = []
+    for a in agg.values():
+        p = max(1, a["periods"])
+        roi = (a["total_prize"] - a["total_cost"]) / max(1, a["total_cost"]) * 100.0
+        board.append(
+            {
+                **a,
+                "win_rate_pct": round(a["win_draws"] / p * 100.0, 1),
+                "roi_pct": round(roi, 2),
+                "avg_pool_main": round(a["sum_pool_main"] / p, 2),
+                "avg_pool_back": round(a["sum_pool_back"] / p, 2),
+            }
+        )
+    board.sort(key=lambda x: (-x["roi_pct"], -x["win_rate_pct"], -x["avg_pool_main"]))
+    for idx, r in enumerate(board, 1):
+        r["rank"] = idx
+
+    return {
+        "lottery": lottery,
+        "pending_issues": pending_issues,
+        "total_locks": len(locks),
+        "settled_locks": sum(1 for l in locks if l["settled"]),
+        "leaderboard": board,
+        "recent_locks": locks[:30],
+    }
+
+
 @app.get("/api/backtest")
 def api_backtest(
     lottery: str = Query("ssq"),
     periods: int = Query(60, ge=15, le=200),
     n_tickets: int = Query(5, ge=1, le=10),
+    subset: str = Query("all"),
     force: bool = Query(False),
 ):
     _ensure_lottery(lottery)
@@ -114,10 +281,16 @@ def api_backtest(
     latest_issue = draws[-1]["issue"] if draws else ""
     cache_key = f"{lottery}:{latest_issue}:{periods}:{n_tickets}"
     if not force and cache_key in _BACKTEST_CACHE:
-        return _BACKTEST_CACHE[cache_key]
-    res = run_walk_forward_backtest(lottery, draws, periods=periods, n_tickets=n_tickets)
-    _BACKTEST_CACHE[cache_key] = res
-    return res
+        res = _BACKTEST_CACHE[cache_key]
+    else:
+        res = run_walk_forward_backtest(lottery, draws, periods=periods, n_tickets=n_tickets)
+        _BACKTEST_CACHE[cache_key] = res
+
+    if subset == "elite":
+        keep = ELITE_CORE_IDS | {"pure_random", "adaptive_ensemble", "evolved_champion"}
+        filtered = [r for r in res["leaderboard"] if r["id"] in keep]
+        return {**res, "subset": "elite", "leaderboard": filtered}
+    return {**res, "subset": "all"}
 
 
 class WheelRequest(BaseModel):

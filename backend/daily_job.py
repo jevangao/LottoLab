@@ -7,6 +7,7 @@
 """
 import argparse
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
@@ -15,7 +16,9 @@ from backend.backtester import run_live_arena
 from backend.config import LOTTERIES, evaluate_ticket
 from backend.database import init_db, load_draws, save_lock, settle_pending_locks
 from backend.fetcher import fetch_dlt, fetch_ssq, sync_lottery
-from backend.notify import send_feishu_alert, send_feishu_card
+from backend.llm_player import get_llm_status, predict_with_llm
+from backend.notify import _load_dotenv_if_needed, send_feishu_alert, send_feishu_card
+from backend.postprocess import build_budget_plan
 
 BJ_TZ = timezone(timedelta(hours=8))
 LEDGER_PATH = Path(__file__).resolve().parent.parent / "ledger" / "picks.json"
@@ -156,7 +159,7 @@ def _sync_or_alert(lottery: str) -> bool:
         return False
 
 
-def run_pick(lottery: str, dry_run: bool = False) -> None:
+def run_pick(lottery: str, dry_run: bool = False, budget: int = 10) -> None:
     name = LOTTERIES[lottery].name
     if not _sync_or_alert(lottery):
         return
@@ -168,8 +171,23 @@ def run_pick(lottery: str, dry_run: bool = False) -> None:
     arena = run_live_arena(lottery, draws, n_tickets=5)
     target_issue = arena["target_issue"]
     champion = next(c for c in arena["contestants"] if c["id"] == "evolved_champion")
+    pure_random = next(c for c in arena["contestants"] if c["id"] == "pure_random")
 
-    # 写入 JSON 永久账本（同一期若已锁定则保留原记录，绝不马后炮篡改）
+    seed = int("".join(ch for ch in target_issue if ch.isdigit()) or "2026")
+    plan = build_budget_plan(
+        lottery=lottery,
+        budget=budget,
+        main_probs=champion["main_probs"],
+        back_probs=champion["back_probs"],
+        pool_main=champion["pool_main"],
+        pool_back=champion["pool_back"],
+        latest_main=arena["latest_main"],
+        seed=seed,
+    )
+
+    # 若配置了真实大模型，顺便让大模型独立交卷锁定到账本里同台真盘 PK
+    llm_res = predict_with_llm(lottery, target_issue, draws, n_tickets=5) if get_llm_status()["configured"] else None
+
     ledger = _load_ledger()
     exists = any(r["lottery"] == lottery and str(r["target_issue"]) == str(target_issue) for r in ledger["records"])
     if not exists and not dry_run:
@@ -179,10 +197,11 @@ def run_pick(lottery: str, dry_run: bool = False) -> None:
             "target_date": arena["target_date"],
             "strategy_id": champion["id"],
             "strategy_name": champion["name"],
-            "tickets": champion["tickets"],
+            "budget": plan["budget"],
+            "tickets": plan["tickets"],
             "pool_main": champion["pool_main"],
             "pool_back": champion["pool_back"],
-            "total_cost": len(champion["tickets"]) * 2,
+            "total_cost": plan["cost"],
             "locked_at": datetime.now(BJ_TZ).strftime("%Y-%m-%d %H:%M:%S"),
             "settled": False,
         }
@@ -194,29 +213,53 @@ def run_pick(lottery: str, dry_run: bool = False) -> None:
             strategy_id=champion["id"],
             strategy_name=champion["name"],
             group_name=champion["group"],
-            tickets=champion["tickets"],
+            tickets=plan["tickets"],
             pool_main=champion["pool_main"],
             pool_back=champion["pool_back"],
-            rationale=champion["rationale"],
+            rationale=plan["strategy_reason"],
         )
+        # 同步锁定纯随机对照与大模型选手（若可用）
+        save_lock(
+            lottery=lottery,
+            target_issue=target_issue,
+            strategy_id=pure_random["id"],
+            strategy_name=pure_random["name"],
+            group_name=pure_random["group"],
+            tickets=pure_random["tickets"],
+            pool_main=pure_random["pool_main"],
+            pool_back=pure_random["pool_back"],
+            rationale="未来真盘对照基准",
+        )
+        if llm_res and llm_res.get("ok") and llm_res.get("tickets"):
+            save_lock(
+                lottery=lottery,
+                target_issue=target_issue,
+                strategy_id=llm_res["id"],
+                strategy_name=llm_res["name"],
+                group_name=llm_res["group"],
+                tickets=llm_res["tickets"],
+                pool_main=sorted({x for tk in llm_res["tickets"] for x in tk["main"]})[:12],
+                pool_back=sorted({x for tk in llm_res["tickets"] for x in tk["back"]})[:4],
+                rationale=llm_res["rationale"],
+            )
 
     lines: List[str] = []
-    # 如果顺便结算了上期，先展示对账
     if newly_settled:
         s = newly_settled[-1]
         lines.append(
-            f"📋 **上期对账（第 {s['target_issue']} 期）**：开奖 {_fmt_balls(s['actual_main'], s['actual_back'])}"
+            f"📋 **上期对账 {s['target_issue']}**：开奖 {_fmt_balls(s['actual_main'], s['actual_back'])} → **{s['best_prize_name']}**（¥{s['total_prize']}/¥{s['total_cost']}）"
         )
-        lines.append(f"结果：**{s['best_prize_name']}** ｜ 奖金 **¥{s['total_prize']}** / 成本 ¥{s['total_cost']}")
         lines.append("")
 
-    lines.append(f"🎯 **本期参考 5 注（预算 ¥10）** — {'已锁定存证' if not exists else '沿用已锁定记录'}")
-    for i, tk in enumerate(champion["tickets"], 1):
+    lines.append(f"🎯 **{plan['mode_name']}（¥{plan['cost']} · {plan['ticket_count']}注）**")
+    for i, tk in enumerate(plan["tickets"], 1):
         lines.append(f"{i}. {_fmt_balls(tk['main'], tk['back'])}  ·  避撞 **{tk['unpopular_score']}**")
 
     lines.append("")
-    lines.append(f"🧩 **12 码融合大底**：{' '.join(f'{x:02d}' for x in champion['pool_main'])}")
-    lines.append(f"💡 **说明**：{champion['rationale']}")
+    lines.append(f"💡 {plan['strategy_reason']}")
+    lines.append(f"覆盖：**{plan['uniq_main']}** 个主球 + **{plan['uniq_back']}** 个后球 · 均值避撞 **{plan['avg_unpopular']}**")
+    if llm_res and llm_res.get("ok"):
+        lines.append(f"🤖 **{llm_res['name']} 已同期锁盘**：{llm_res['rationale']}")
 
     stat = _ledger_summary(lottery)
     elements: List[Dict[str, Any]] = [
@@ -228,15 +271,15 @@ def run_pick(lottery: str, dry_run: bool = False) -> None:
                 {
                     "tag": "plain_text",
                     "content": (
-                        f"实盘累计（{stat['settled_count']} 期）：中奖 {stat['win_count']} 期 · "
-                        f"投入 ¥{stat['total_cost']} · 奖金 ¥{stat['total_prize']} · 净值 ¥{stat['net']}｜理性娱乐"
+                        f"累计实盘（{stat['settled_count']} 期）：中奖 {stat['win_count']} 期 · "
+                        f"¥{stat['total_prize']}/¥{stat['total_cost']} · 净值 ¥{stat['net']}｜理性娱乐"
                     ),
                 }
             ],
         },
     ]
     send_feishu_card(
-        title=f"🎰 {name} 第 {target_issue} 期 · 今日一页选号卡",
+        title=f"🎰 {name} 第 {target_issue} 期 · 选号卡（¥{plan['cost']}）",
         elements=elements,
         color="red" if lottery == "ssq" else "blue",
     )
@@ -271,9 +314,11 @@ def run_settle(lottery: str) -> None:
 
 
 def main() -> None:
+    _load_dotenv_if_needed()
     parser = argparse.ArgumentParser(description="LottoLab 自动出号、对账与飞书推送任务")
     parser.add_argument("--mode", choices=["check", "pick", "settle"], default="check")
     parser.add_argument("--lottery", choices=["auto", "ssq", "dlt", "all"], default="auto")
+    parser.add_argument("--budget", type=int, default=int(os.environ.get("LOTTO_BUDGET", "10")), help="预算档位 10/20/40")
     parser.add_argument("--dry-run", action="store_true", help="不写入账本")
     args = parser.parse_args()
 
@@ -307,7 +352,7 @@ def main() -> None:
 
     for lot in targets:
         if args.mode == "pick":
-            run_pick(lot, dry_run=args.dry_run)
+            run_pick(lot, dry_run=args.dry_run, budget=args.budget)
         else:
             run_settle(lot)
 
