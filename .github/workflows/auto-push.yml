@@ -1,11 +1,8 @@
 name: Auto Pick & Feishu Push
 
 on:
-  schedule:
-    # 北京时间 18:00（UTC 10:00）每天检查，脚本自动判断当天是否开奖（二四日双色球 / 一三六大乐透）
-    - cron: "0 10 * * *"
-    # 北京时间 22:30（UTC 14:30）开奖后自动结算对账
-    - cron: "30 14 * * *"
+  # 已实测 GitHub 海外机房直连福彩(403)/体彩(567)会被拦截，改由本地 Windows 定时任务运行；
+  # 这里保留手动触发，方便随时在云端复测。
   workflow_dispatch:
     inputs:
       mode:

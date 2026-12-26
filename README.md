@@ -48,6 +48,29 @@ python run.py
 
 首次启动会自动拉取双色球与大乐透各 500 期官方历史开奖数据（可在页面右上角同步），浏览器访问：<http://127.0.0.1:8787>
 
+## Windows 挂机自动出号 & 飞书推送（推荐）
+
+由于实测 GitHub Actions 海外机房会被福彩（`403`）/ 体彩（`567`）官方接口拦截，推荐用常开的 Windows 电脑一键挂载定时任务：
+
+```powershell
+git clone https://github.com/jevangao/LottoLab.git
+cd LottoLab
+powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
+```
+
+脚本会自动创建 `.venv`、安装依赖、引导填写 `.env`（飞书自定义机器人 `FEISHU_WEBHOOK_URL` 与可选 `FEISHU_SECRET`），并注册两条 Windows 计划任务（错过时间开机自动补跑）：
+
+- `LottoLab_Pick`：每天 **18:00** 自动判断开奖日（二/四/日双色球，一/三/六大乐透，周五跳过）→ 出 5 注并锁定存证 → 推送飞书卡片
+- `LottoLab_Settle`：每天 **22:30** 开奖后自动结算对账 → 推送战绩与累计账本卡片
+
+若某天官方接口连接失败，机器人也会自动向飞书发送橙色告警提醒。手动测试预览：
+
+```powershell
+.venv\Scripts\python.exe -m backend.daily_job --mode pick --lottery dlt --dry-run
+```
+
+> 卸载定时任务：`Unregister-ScheduledTask -TaskName LottoLab_Pick, LottoLab_Settle -Confirm:$false`
+
 ## 持续迭代优化工作流
 
 以后每次想新增流派、调参或做新一轮优化，建议按统一闭环推进：

@@ -4,9 +4,30 @@ import hashlib
 import hmac
 import os
 import time
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import httpx
+
+_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+
+
+def _load_dotenv_if_needed() -> None:
+    """轻量读取仓库根目录 .env（零第三方依赖），不覆盖已有环境变量"""
+    if not _ENV_PATH.exists():
+        return
+    try:
+        for raw_line in _ENV_PATH.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except Exception as e:
+        print(f"[Notify] 读取 .env 失败: {e}")
 
 
 def _gen_sign(timestamp: str, secret: str) -> str:
@@ -23,6 +44,7 @@ def send_feishu_card(
     secret: Optional[str] = None,
 ) -> Dict[str, Any]:
     """发送飞书消息卡片；未配置 Webhook 时安全跳过并返回 skipped"""
+    _load_dotenv_if_needed()
     url = (webhook_url or os.environ.get("FEISHU_WEBHOOK_URL", "")).strip()
     sec = (secret if secret is not None else os.environ.get("FEISHU_SECRET", "")).strip()
     if not url:

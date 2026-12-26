@@ -11,10 +11,16 @@ __pycache__/
 .vscode/
 .idea/
 
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
 # Runtime data & large intermediate artifacts
 data/*.db
 data/*.db-wal
 data/*.db-shm
 data/*.db-journal
 reports/goal_lab/*.pkl
+logs/
 *.log
