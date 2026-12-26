@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.1",
+  "dev_n": 250,
+  "zero_leakage_note": "Strictly fitted on Dev 250 periods (indices 600..849); Test 150 periods untouched.",
+  "calibration_policy": "Monotone softening temperature scaling (temp >= 1.0) + uniform shrinkage (shrink in [0, 0.99]), selected via Dev 5-Fold CV to prevent T<1 noise sharpening overfitting.",
+  "formula": {
+    "step1_temp": "p_temp = softmax(log(clip(p, 1e-8, 1.0)) / temp)",
+    "step2_shrink": "p_cal = (1 - shrink) * p_temp + shrink * (1 / K)",
+    "temp_meaning": "temp >= 1.0 softens peaks toward uniform; temp = 1.0 identity",
+    "order_preservation": "Strictly preserves per-ball rank order and Top-K pool for every strategy (temp > 0, shrink < 1)."
+  },
+  "ssq": {
+    "monte_carlo": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "hot_warm_cold": {
+      "temp_m": 2.8851,
+      "shrink_m": 0.0,
+      "temp_b": 9.6101,
+      "shrink_b": 0.99
+    },
+    "omission_reversion": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 12.6294,
+      "shrink_b": 0.99
+    },
+    "bayesian_beta": {
+      "temp_m": 5.1975,
+      "shrink_m": 0.99,
+      "temp_b": 7.9708,
+      "shrink_b": 0.99
+    },
+    "markov_chain": {
+      "temp_m": 1.0,
+      "shrink_m": 0.99,
+      "temp_b": 1.0,
+      "shrink_b": 0.9175
+    },
+    "bigdata_gbdt": {
+      "temp_m": 1.9454,
+      "shrink_m": 0.8881,
+      "temp_b": 5.0722,
+      "shrink_b": 0.0
+    },
+    "bvar_poisson": {
+      "temp_m": 15.0,
+      "shrink_m": 0.7345,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "seq_positional_nn": {
+      "temp_m": 1.0,
+      "shrink_m": 0.9759,
+      "temp_b": 1.7384,
+      "shrink_b": 0.8509
+    },
+    "ml_rolling": {
+      "temp_m": 5.9837,
+      "shrink_m": 0.99,
+      "temp_b": 4.1043,
+      "shrink_b": 0.99
+    },
+    "cooccurrence_graph": {
+      "temp_m": 5.4723,
+      "shrink_m": 0.8419,
+      "temp_b": 1.0,
+      "shrink_b": 0.9383
+    },
+    "genetic_optimizer": {
+      "temp_m": 1.6418,
+      "shrink_m": 0.99,
+      "temp_b": 14.5563,
+      "shrink_b": 0.99
+    },
+    "copula_dirichlet": {
+      "temp_m": 3.1792,
+      "shrink_m": 0.9446,
+      "temp_b": 1.0,
+      "shrink_b": 0.9746
+    },
+    "rule_miner_mi": {
+      "temp_m": 10.3249,
+      "shrink_m": 0.99,
+      "temp_b": 4.6046,
+      "shrink_b": 0.99
+    },
+    "quantum_walk": {
+      "temp_m": 15.0,
+      "shrink_m": 0.7593,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "meihua_yishu": {
+      "temp_m": 1.0,
+      "shrink_m": 0.9331,
+      "temp_b": 9.4737,
+      "shrink_b": 0.99
+    },
+    "cyber_mystic": {
+      "temp_m": 1.0,
+      "shrink_m": 0.9489,
+      "temp_b": 1.0,
+      "shrink_b": 0.5917
+    }
+  },
+  "dlt": {
+    "monte_carlo": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.4297
+    },
+    "hot_warm_cold": {
+      "temp_m": 11.9985,
+      "shrink_m": 0.99,
+      "temp_b": 1.0,
+      "shrink_b": 0.1427
+    },
+    "omission_reversion": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "bayesian_beta": {
+      "temp_m": 8.5982,
+      "shrink_m": 0.99,
+      "temp_b": 5.7113,
+      "shrink_b": 0.99
+    },
+    "markov_chain": {
+      "temp_m": 7.026,
+      "shrink_m": 0.99,
+      "temp_b": 4.9934,
+      "shrink_b": 0.99
+    },
+    "bigdata_gbdt": {
+      "temp_m": 10.4351,
+      "shrink_m": 0.99,
+      "temp_b": 6.5778,
+      "shrink_b": 0.99
+    },
+    "bvar_poisson": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "seq_positional_nn": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "ml_rolling": {
+      "temp_m": 1.0,
+      "shrink_m": 0.7073,
+      "temp_b": 1.0,
+      "shrink_b": 0.9867
+    },
+    "cooccurrence_graph": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 4.8168,
+      "shrink_b": 0.99
+    },
+    "genetic_optimizer": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.4355
+    },
+    "copula_dirichlet": {
+      "temp_m": 15.0,
+      "shrink_m": 0.8032,
+      "temp_b": 12.584,
+      "shrink_b": 0.99
+    },
+    "rule_miner_mi": {
+      "temp_m": 15.0,
+      "shrink_m": 0.99,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "quantum_walk": {
+      "temp_m": 15.0,
+      "shrink_m": 0.899,
+      "temp_b": 15.0,
+      "shrink_b": 0.99
+    },
+    "meihua_yishu": {
+      "temp_m": 1.0,
+      "shrink_m": 0.9718,
+      "temp_b": 4.0625,
+      "shrink_b": 0.0
+    },
+    "cyber_mystic": {
+      "temp_m": 12.0,
+      "shrink_m": 0.4,
+      "temp_b": 1.0,
+      "shrink_b": 0.8248
+    }
+  }
+}

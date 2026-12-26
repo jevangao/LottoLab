@@ -1,0 +1,1817 @@
+{
+  "version": "v3.0-dev250-optimal",
+  "data_hygiene": "Strictly fitted and evaluated on Dev 250 periods ONLY (0% Test leakage)",
+  "ssq": {
+    "recommended_weights": {
+      "monte_carlo": 0.0191,
+      "hot_warm_cold": 0.0597,
+      "omission_reversion": 0.0496,
+      "bayesian_beta": 0.0281,
+      "markov_chain": 0.0636,
+      "bigdata_gbdt": 0.0922,
+      "bvar_poisson": 0.053,
+      "seq_positional_nn": 0.1146,
+      "ml_rolling": 0.0694,
+      "cooccurrence_graph": 0.0714,
+      "genetic_optimizer": 0.043,
+      "copula_dirichlet": 0.0446,
+      "rule_miner_mi": 0.0592,
+      "quantum_walk": 0.0766,
+      "meihua_yishu": 0.0763,
+      "cyber_mystic": 0.0796
+    },
+    "recommended_weights_pct": {
+      "monte_carlo": 1.91,
+      "hot_warm_cold": 5.97,
+      "omission_reversion": 4.96,
+      "bayesian_beta": 2.81,
+      "markov_chain": 6.36,
+      "bigdata_gbdt": 9.22,
+      "bvar_poisson": 5.3,
+      "seq_positional_nn": 11.46,
+      "ml_rolling": 6.94,
+      "cooccurrence_graph": 7.14,
+      "genetic_optimizer": 4.3,
+      "copula_dirichlet": 4.46,
+      "rule_miner_mi": 5.92,
+      "quantum_walk": 7.66,
+      "meihua_yishu": 7.63,
+      "cyber_mystic": 7.96
+    },
+    "recommended_group_pct": {
+      "AI与演化": 18.38,
+      "传统统计": 20.1,
+      "大数据回归": 25.98,
+      "对照组": 1.91,
+      "开源高阶": 18.04,
+      "赛博玄学": 15.59
+    },
+    "effective_strategies_n": 14.09,
+    "calibration": {
+      "method": "target_dispersion_rank_preserving_shrinkage",
+      "target_rms": {
+        "main": 0.0025,
+        "back": 0.0055
+      },
+      "per_strategy": {
+        "monte_carlo": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.012814,
+            "shrink_alpha": 0.8049,
+            "beta": 0.1951
+          },
+          "back": {
+            "tau": 0.4147,
+            "raw_rms": 0.023191,
+            "shrink_alpha": 0.7628,
+            "beta": 0.2372
+          }
+        },
+        "hot_warm_cold": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.002762,
+            "shrink_alpha": 0.0948,
+            "beta": 0.9052
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.004516,
+            "shrink_alpha": 0.0,
+            "beta": 1.0
+          }
+        },
+        "omission_reversion": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.007588,
+            "shrink_alpha": 0.6705,
+            "beta": 0.3295
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.01493,
+            "shrink_alpha": 0.6316,
+            "beta": 0.3684
+          }
+        },
+        "bayesian_beta": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.004069,
+            "shrink_alpha": 0.3857,
+            "beta": 0.6143
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.01627,
+            "shrink_alpha": 0.662,
+            "beta": 0.338
+          }
+        },
+        "markov_chain": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.002796,
+            "shrink_alpha": 0.106,
+            "beta": 0.894
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.024958,
+            "shrink_alpha": 0.7796,
+            "beta": 0.2204
+          }
+        },
+        "bigdata_gbdt": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.004017,
+            "shrink_alpha": 0.3777,
+            "beta": 0.6223
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.017315,
+            "shrink_alpha": 0.6824,
+            "beta": 0.3176
+          }
+        },
+        "bvar_poisson": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.01198,
+            "shrink_alpha": 0.7913,
+            "beta": 0.2087
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.024983,
+            "shrink_alpha": 0.7799,
+            "beta": 0.2201
+          }
+        },
+        "seq_positional_nn": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.010537,
+            "shrink_alpha": 0.7627,
+            "beta": 0.2373
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.012532,
+            "shrink_alpha": 0.5611,
+            "beta": 0.4389
+          }
+        },
+        "ml_rolling": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.002611,
+            "shrink_alpha": 0.0425,
+            "beta": 0.9575
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.009057,
+            "shrink_alpha": 0.3927,
+            "beta": 0.6073
+          }
+        },
+        "cooccurrence_graph": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.017824,
+            "shrink_alpha": 0.8597,
+            "beta": 0.1403
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.013476,
+            "shrink_alpha": 0.5919,
+            "beta": 0.4081
+          }
+        },
+        "genetic_optimizer": {
+          "main": {
+            "tau": 0.2889,
+            "raw_rms": 0.010527,
+            "shrink_alpha": 0.7625,
+            "beta": 0.2375
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.023107,
+            "shrink_alpha": 0.762,
+            "beta": 0.238
+          }
+        },
+        "copula_dirichlet": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.016481,
+            "shrink_alpha": 0.8483,
+            "beta": 0.1517
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.02225,
+            "shrink_alpha": 0.7528,
+            "beta": 0.2472
+          }
+        },
+        "rule_miner_mi": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.012028,
+            "shrink_alpha": 0.7922,
+            "beta": 0.2078
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.006995,
+            "shrink_alpha": 0.2137,
+            "beta": 0.7863
+          }
+        },
+        "quantum_walk": {
+          "main": {
+            "tau": 0.2431,
+            "raw_rms": 0.012019,
+            "shrink_alpha": 0.792,
+            "beta": 0.208
+          },
+          "back": {
+            "tau": 0.2096,
+            "raw_rms": 0.020399,
+            "shrink_alpha": 0.7304,
+            "beta": 0.2696
+          }
+        },
+        "meihua_yishu": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.007676,
+            "shrink_alpha": 0.6743,
+            "beta": 0.3257
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.013343,
+            "shrink_alpha": 0.5878,
+            "beta": 0.4122
+          }
+        },
+        "cyber_mystic": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.00722,
+            "shrink_alpha": 0.6537,
+            "beta": 0.3463
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.01443,
+            "shrink_alpha": 0.6189,
+            "beta": 0.3811
+          }
+        }
+      }
+    },
+    "recommended_portfolio_params": {
+      "use_orthogonal": true,
+      "back_spread": true,
+      "diversity_weight": 0.75,
+      "unpopular_boost": 0.6,
+      "temperature": 1.8,
+      "prior_shrink_after_blend": 0.0,
+      "wheel_mode_recommended": "12码中6保3缩水(仅高预算复式玩家); 日常5注预算首选方式4(次模正交+后区分散+轻度防撞号)",
+      "back_spread_scheme": "top5_distinct_blue",
+      "unpopular_mode": "main_only_submodular_term_preserve_back_ranking"
+    },
+    "dev250_benchmarks": {
+      "weight_mechanisms": {
+        "A_朴素等权(校准后)": {
+          "prob": {
+            "log_loss": 0.402097,
+            "brier": 0.121725,
+            "pool_m": 2.308,
+            "pool_b": 0.184
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.4021,
+            "brier": 0.12172,
+            "avg_pool_main": 2.308,
+            "avg_pool_back": 0.184,
+            "s3100_win_rate": 32.0,
+            "s3100_roi": -81.6,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 32.04,
+            "std_win_rate": 0.55,
+            "mean_roi": -78.7,
+            "std_roi": 5.68,
+            "avg_uniq_main": 27.32,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 72.0
+          },
+          "eff_n": 16.0,
+          "weights_pct": {
+            "monte_carlo": 6.25,
+            "hot_warm_cold": 6.25,
+            "omission_reversion": 6.25,
+            "bayesian_beta": 6.25,
+            "markov_chain": 6.25,
+            "bigdata_gbdt": 6.25,
+            "bvar_poisson": 6.25,
+            "seq_positional_nn": 6.25,
+            "ml_rolling": 6.25,
+            "cooccurrence_graph": 6.25,
+            "genetic_optimizer": 6.25,
+            "copula_dirichlet": 6.25,
+            "rule_miner_mi": 6.25,
+            "quantum_walk": 6.25,
+            "meihua_yishu": 6.25,
+            "cyber_mystic": 6.25
+          }
+        },
+        "B_SLSQP凸优化(l2=0.005)": {
+          "prob": {
+            "log_loss": 0.402018,
+            "brier": 0.121704,
+            "pool_m": 2.304,
+            "pool_b": 0.188
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.40202,
+            "brier": 0.1217,
+            "avg_pool_main": 2.304,
+            "avg_pool_back": 0.188,
+            "s3100_win_rate": 33.6,
+            "s3100_roi": -81.6,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 33.44,
+            "std_win_rate": 0.86,
+            "mean_roi": -79.58,
+            "std_roi": 3.43,
+            "avg_uniq_main": 27.32,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 71.3
+          },
+          "eff_n": 14.15,
+          "weights_pct": {
+            "monte_carlo": 0.73,
+            "hot_warm_cold": 7.96,
+            "omission_reversion": 4.03,
+            "bayesian_beta": 3.16,
+            "markov_chain": 6.0,
+            "bigdata_gbdt": 8.44,
+            "bvar_poisson": 6.08,
+            "seq_positional_nn": 8.23,
+            "ml_rolling": 5.06,
+            "cooccurrence_graph": 7.65,
+            "genetic_optimizer": 5.46,
+            "copula_dirichlet": 5.62,
+            "rule_miner_mi": 5.27,
+            "quantum_walk": 8.18,
+            "meihua_yishu": 8.7,
+            "cyber_mystic": 9.42
+          }
+        },
+        "C_去冗余+校准护栏": {
+          "prob": {
+            "log_loss": 0.402038,
+            "brier": 0.12171,
+            "pool_m": 2.304,
+            "pool_b": 0.184
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.40204,
+            "brier": 0.12171,
+            "avg_pool_main": 2.304,
+            "avg_pool_back": 0.184,
+            "s3100_win_rate": 36.8,
+            "s3100_roi": -79.2,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 35.2,
+            "std_win_rate": 0.8,
+            "mean_roi": -76.54,
+            "std_roi": 4.78,
+            "avg_uniq_main": 27.35,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 71.1
+          },
+          "eff_n": 13.74,
+          "weights_pct": {
+            "monte_carlo": 2.42,
+            "hot_warm_cold": 5.12,
+            "omission_reversion": 5.36,
+            "bayesian_beta": 2.66,
+            "markov_chain": 6.51,
+            "bigdata_gbdt": 9.55,
+            "bvar_poisson": 4.96,
+            "seq_positional_nn": 12.84,
+            "ml_rolling": 7.74,
+            "cooccurrence_graph": 6.93,
+            "genetic_optimizer": 3.81,
+            "copula_dirichlet": 3.96,
+            "rule_miner_mi": 6.19,
+            "quantum_walk": 7.44,
+            "meihua_yishu": 7.17,
+            "cyber_mystic": 7.33
+          }
+        },
+        "D_在线Hedge动态": {
+          "prob": {
+            "log_loss": 0.402082,
+            "brier": 0.121719,
+            "pool_m": 2.336,
+            "pool_b": 0.2
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.40208,
+            "brier": 0.12172,
+            "avg_pool_main": 2.336,
+            "avg_pool_back": 0.2,
+            "s3100_win_rate": 34.4,
+            "s3100_roi": -72.4,
+            "s3100_best": "四等奖",
+            "mean_win_rate": 34.36,
+            "std_win_rate": 0.63,
+            "mean_roi": -76.12,
+            "std_roi": 6.25,
+            "avg_uniq_main": 27.31,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 71.7
+          },
+          "eff_n": 15.51,
+          "weights_pct": {
+            "monte_carlo": 4.58,
+            "hot_warm_cold": 6.52,
+            "omission_reversion": 5.79,
+            "bayesian_beta": 4.99,
+            "markov_chain": 6.28,
+            "bigdata_gbdt": 6.44,
+            "bvar_poisson": 4.61,
+            "seq_positional_nn": 8.6,
+            "ml_rolling": 6.31,
+            "cooccurrence_graph": 6.15,
+            "genetic_optimizer": 5.26,
+            "copula_dirichlet": 6.0,
+            "rule_miner_mi": 5.86,
+            "quantum_walk": 7.05,
+            "meihua_yishu": 8.21,
+            "cyber_mystic": 7.35
+          }
+        },
+        "REC_推荐最优融合": {
+          "prob": {
+            "log_loss": 0.402031,
+            "brier": 0.121708,
+            "pool_m": 2.328,
+            "pool_b": 0.184
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.40203,
+            "brier": 0.12171,
+            "avg_pool_main": 2.328,
+            "avg_pool_back": 0.184,
+            "s3100_win_rate": 36.8,
+            "s3100_roi": -78.4,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 35.12,
+            "std_win_rate": 0.94,
+            "mean_roi": -74.74,
+            "std_roi": 6.97,
+            "avg_uniq_main": 27.32,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 71.1
+          },
+          "eff_n": 14.1,
+          "weights_pct": {
+            "monte_carlo": 1.91,
+            "hot_warm_cold": 5.97,
+            "omission_reversion": 4.96,
+            "bayesian_beta": 2.81,
+            "markov_chain": 6.36,
+            "bigdata_gbdt": 9.22,
+            "bvar_poisson": 5.3,
+            "seq_positional_nn": 11.46,
+            "ml_rolling": 6.94,
+            "cooccurrence_graph": 7.14,
+            "genetic_optimizer": 4.3,
+            "copula_dirichlet": 4.46,
+            "rule_miner_mi": 5.92,
+            "quantum_walk": 7.66,
+            "meihua_yishu": 7.63,
+            "cyber_mystic": 7.96
+          }
+        }
+      },
+      "ablation_5_modes": {
+        "方式1_普通概率抽样(无正交无后散)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 32.4,
+          "s3100_roi": -79.2,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 29.64,
+          "std_win_rate": 1.77,
+          "mean_roi": -79.68,
+          "std_roi": 4.57,
+          "avg_uniq_main": 20.66,
+          "avg_uniq_back": 4.38,
+          "avg_unpopular": 70.5
+        },
+        "方式2_仅后区蓝球最优分散": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 35.6,
+          "s3100_roi": -80.4,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 35.04,
+          "std_win_rate": 0.57,
+          "mean_roi": -77.8,
+          "std_roi": 3.87,
+          "avg_uniq_main": 20.65,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 70.6
+        },
+        "方式3a_次模正交+后区分散(div=0.50)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 36.8,
+          "s3100_roi": -78.4,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 35.08,
+          "std_win_rate": 0.9,
+          "mean_roi": -74.82,
+          "std_roi": 6.88,
+          "avg_uniq_main": 27.32,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.1
+        },
+        "方式3b_次模正交+后区分散(div=0.75)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 36.8,
+          "s3100_roi": -78.4,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 35.12,
+          "std_win_rate": 0.94,
+          "mean_roi": -74.74,
+          "std_roi": 6.97,
+          "avg_uniq_main": 27.32,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.0
+        },
+        "方式3c_次模正交+后区分散(div=0.90)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 36.8,
+          "s3100_roi": -78.4,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 35.08,
+          "std_win_rate": 0.95,
+          "mean_roi": -74.78,
+          "std_roi": 6.96,
+          "avg_uniq_main": 27.33,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.0
+        },
+        "方式4a_正交+防撞号联合(div=0.75,boost=0.3)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 32.0,
+          "s3100_roi": -81.6,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 30.96,
+          "std_win_rate": 0.72,
+          "mean_roi": -78.38,
+          "std_roi": 6.1,
+          "avg_uniq_main": 27.53,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 81.3
+        },
+        "方式4b_正交+防撞号联合(div=0.75,boost=0.6)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 34.8,
+          "s3100_roi": -71.2,
+          "s3100_best": "四等奖",
+          "mean_win_rate": 34.56,
+          "std_win_rate": 0.76,
+          "mean_roi": -73.88,
+          "std_roi": 7.37,
+          "avg_uniq_main": 27.23,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 83.8
+        },
+        "方式4c_正交+防撞号联合(div=0.90,boost=0.3)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.40203,
+          "brier": 0.12171,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "s3100_win_rate": 32.0,
+          "s3100_roi": -81.6,
+          "s3100_best": "五等奖",
+          "mean_win_rate": 31.08,
+          "std_win_rate": 0.57,
+          "mean_roi": -65.48,
+          "std_roi": 34.66,
+          "avg_uniq_main": 27.54,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 81.1
+        }
+      },
+      "wheel_analysis": {
+        "pool_hit_dist": {
+          "0": 11,
+          "1": 47,
+          "2": 82,
+          "3": 76,
+          "4": 28,
+          "5": 6,
+          "6": 0
+        },
+        "pool_hit_dist_theo": {
+          "0": 12.25,
+          "1": 55.12,
+          "2": 89.16,
+          "3": 66.05,
+          "4": 23.46,
+          "5": 3.75,
+          "6": 0.21
+        },
+        "back_hit_dist": {
+          "0": 204,
+          "1": 46
+        },
+        "hit_4plus_count": 34,
+        "hit_4plus_pct": 13.6,
+        "hit_5plus_count": 6,
+        "hit_6_count": 0,
+        "wheel_variants": {
+          "full_g4": {
+            "guarantee": "中6保4",
+            "coverage_rate": 100.0,
+            "tickets_per_draw": 9,
+            "cost_per_draw": 18,
+            "total_cost": 4500,
+            "total_prize": 1035,
+            "roi_pct": -77.0,
+            "win_draws": 53,
+            "win_rate_pct": 21.2,
+            "best_prize": "四等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 3.0,
+            "avg_unpopular": 66.3,
+            "avg_pool_main": 2.324,
+            "avg_pool_back": 0.184,
+            "log_loss": 0.40203,
+            "saved_vs_full_combo_pct": 99.7
+          },
+          "top5_g4": {
+            "guarantee": "中6保4",
+            "coverage_rate": null,
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "total_cost": 2500,
+            "total_prize": 495,
+            "roi_pct": -80.2,
+            "win_draws": 85,
+            "win_rate_pct": 34.0,
+            "best_prize": "五等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 5.0,
+            "avg_unpopular": 66.6,
+            "avg_pool_main": 2.324,
+            "avg_pool_back": 0.184,
+            "log_loss": 0.40203,
+            "saved_vs_full_combo_pct": 99.7
+          },
+          "full_g3": {
+            "guarantee": "中6保3",
+            "coverage_rate": 100.0,
+            "tickets_per_draw": 2,
+            "cost_per_draw": 4,
+            "total_cost": 1000,
+            "total_prize": 180,
+            "roi_pct": -82.0,
+            "win_draws": 33,
+            "win_rate_pct": 13.2,
+            "best_prize": "五等奖",
+            "avg_uniq_main": 11.0,
+            "avg_uniq_back": 2.0,
+            "avg_unpopular": 65.6,
+            "avg_pool_main": 2.324,
+            "avg_pool_back": 0.184,
+            "log_loss": 0.40203,
+            "saved_vs_full_combo_pct": 99.9
+          },
+          "top5_g3": {
+            "guarantee": "中6保3",
+            "coverage_rate": 100.0,
+            "tickets_per_draw": 2,
+            "cost_per_draw": 4,
+            "total_cost": 1000,
+            "total_prize": 180,
+            "roi_pct": -82.0,
+            "win_draws": 33,
+            "win_rate_pct": 13.2,
+            "best_prize": "五等奖",
+            "avg_uniq_main": 11.0,
+            "avg_uniq_back": 2.0,
+            "avg_unpopular": 65.6,
+            "avg_pool_main": 2.324,
+            "avg_pool_back": 0.184,
+            "log_loss": 0.40203,
+            "saved_vs_full_combo_pct": 99.9
+          }
+        }
+      },
+      "ablation_5_modes_v3": {
+        "方式1_普通概率抽样(无正交无后散)": {
+          "mean_win_rate": 29.64,
+          "std_win_rate": 1.77,
+          "s3100_win_rate": 32.4,
+          "mean_roi": -79.68,
+          "std_roi": 4.57,
+          "s3100_roi": -79.2,
+          "avg_uniq_main": 20.66,
+          "avg_uniq_back": 4.38,
+          "avg_unpopular": 70.5,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式2_仅后区蓝球最优分散(Top-5)": {
+          "mean_win_rate": 35.04,
+          "std_win_rate": 0.57,
+          "s3100_win_rate": 35.6,
+          "mean_roi": -77.8,
+          "std_roi": 3.87,
+          "s3100_roi": -80.4,
+          "avg_uniq_main": 20.65,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 70.6,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式3a_次模正交+后区分散(div=0.50)": {
+          "mean_win_rate": 35.08,
+          "std_win_rate": 0.9,
+          "s3100_win_rate": 36.8,
+          "mean_roi": -74.82,
+          "std_roi": 6.88,
+          "s3100_roi": -78.4,
+          "avg_uniq_main": 27.32,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.1,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式3b_次模正交+后区分散(div=0.75)": {
+          "mean_win_rate": 35.12,
+          "std_win_rate": 0.94,
+          "s3100_win_rate": 36.8,
+          "mean_roi": -74.74,
+          "std_roi": 6.97,
+          "s3100_roi": -78.4,
+          "avg_uniq_main": 27.32,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.0,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式3c_次模正交+后区分散(div=0.90)": {
+          "mean_win_rate": 35.08,
+          "std_win_rate": 0.95,
+          "s3100_win_rate": 36.8,
+          "mean_roi": -74.78,
+          "std_roi": 6.96,
+          "s3100_roi": -78.4,
+          "avg_uniq_main": 27.33,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 71.0,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式4a_正交+护蓝防撞(div=0.75,boost=0.3)": {
+          "mean_win_rate": 34.24,
+          "std_win_rate": 0.57,
+          "s3100_win_rate": 34.8,
+          "mean_roi": -77.4,
+          "std_roi": 3.87,
+          "s3100_roi": -71.8,
+          "avg_uniq_main": 27.56,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 81.0,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式4b_正交+护蓝防撞(div=0.75,boost=0.6)": {
+          "mean_win_rate": 34.8,
+          "std_win_rate": 0.93,
+          "s3100_win_rate": 35.2,
+          "mean_roi": -76.62,
+          "std_roi": 4.47,
+          "s3100_roi": -70.2,
+          "avg_uniq_main": 27.28,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 83.1,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        },
+        "方式4c_正交+护蓝防撞(div=0.90,boost=0.3)": {
+          "mean_win_rate": 34.24,
+          "std_win_rate": 0.51,
+          "s3100_win_rate": 34.8,
+          "mean_roi": -65.42,
+          "std_roi": 35.28,
+          "s3100_roi": -71.6,
+          "avg_uniq_main": 27.58,
+          "avg_uniq_back": 5.0,
+          "avg_unpopular": 80.9,
+          "avg_pool_main": 2.324,
+          "avg_pool_back": 0.184,
+          "log_loss": 0.40203
+        }
+      }
+    }
+  },
+  "dlt": {
+    "recommended_weights": {
+      "monte_carlo": 0.034,
+      "hot_warm_cold": 0.0499,
+      "omission_reversion": 0.0641,
+      "bayesian_beta": 0.0337,
+      "markov_chain": 0.058,
+      "bigdata_gbdt": 0.0872,
+      "bvar_poisson": 0.0467,
+      "seq_positional_nn": 0.0775,
+      "ml_rolling": 0.1429,
+      "cooccurrence_graph": 0.0549,
+      "genetic_optimizer": 0.0287,
+      "copula_dirichlet": 0.0417,
+      "rule_miner_mi": 0.0471,
+      "quantum_walk": 0.0624,
+      "meihua_yishu": 0.0933,
+      "cyber_mystic": 0.0779
+    },
+    "recommended_weights_pct": {
+      "monte_carlo": 3.4,
+      "hot_warm_cold": 4.99,
+      "omission_reversion": 6.41,
+      "bayesian_beta": 3.37,
+      "markov_chain": 5.8,
+      "bigdata_gbdt": 8.72,
+      "bvar_poisson": 4.67,
+      "seq_positional_nn": 7.75,
+      "ml_rolling": 14.29,
+      "cooccurrence_graph": 5.49,
+      "genetic_optimizer": 2.87,
+      "copula_dirichlet": 4.17,
+      "rule_miner_mi": 4.71,
+      "quantum_walk": 6.24,
+      "meihua_yishu": 9.33,
+      "cyber_mystic": 7.79
+    },
+    "recommended_group_pct": {
+      "AI与演化": 22.65,
+      "传统统计": 20.57,
+      "大数据回归": 21.14,
+      "对照组": 3.4,
+      "开源高阶": 15.12,
+      "赛博玄学": 17.12
+    },
+    "effective_strategies_n": 13.35,
+    "calibration": {
+      "method": "target_dispersion_rank_preserving_shrinkage",
+      "target_rms": {
+        "main": 0.0024,
+        "back": 0.007
+      },
+      "per_strategy": {
+        "monte_carlo": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.013151,
+            "shrink_alpha": 0.8175,
+            "beta": 0.1825
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.03784,
+            "shrink_alpha": 0.815,
+            "beta": 0.185
+          }
+        },
+        "hot_warm_cold": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.002569,
+            "shrink_alpha": 0.0657,
+            "beta": 0.9343
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.004235,
+            "shrink_alpha": 0.0,
+            "beta": 1.0
+          }
+        },
+        "omission_reversion": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.007009,
+            "shrink_alpha": 0.6576,
+            "beta": 0.3424
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.020725,
+            "shrink_alpha": 0.6622,
+            "beta": 0.3378
+          }
+        },
+        "bayesian_beta": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.004169,
+            "shrink_alpha": 0.4244,
+            "beta": 0.5756
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.012086,
+            "shrink_alpha": 0.4208,
+            "beta": 0.5792
+          }
+        },
+        "markov_chain": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.003321,
+            "shrink_alpha": 0.2773,
+            "beta": 0.7227
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.009797,
+            "shrink_alpha": 0.2855,
+            "beta": 0.7145
+          }
+        },
+        "bigdata_gbdt": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.004647,
+            "shrink_alpha": 0.4836,
+            "beta": 0.5164
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.015736,
+            "shrink_alpha": 0.5551,
+            "beta": 0.4449
+          }
+        },
+        "bvar_poisson": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.011708,
+            "shrink_alpha": 0.795,
+            "beta": 0.205
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.025508,
+            "shrink_alpha": 0.7256,
+            "beta": 0.2744
+          }
+        },
+        "seq_positional_nn": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.012124,
+            "shrink_alpha": 0.802,
+            "beta": 0.198
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.026867,
+            "shrink_alpha": 0.7395,
+            "beta": 0.2605
+          }
+        },
+        "ml_rolling": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.003563,
+            "shrink_alpha": 0.3264,
+            "beta": 0.6736
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.009877,
+            "shrink_alpha": 0.2913,
+            "beta": 0.7087
+          }
+        },
+        "cooccurrence_graph": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.019454,
+            "shrink_alpha": 0.8766,
+            "beta": 0.1234
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.009569,
+            "shrink_alpha": 0.2685,
+            "beta": 0.7315
+          }
+        },
+        "genetic_optimizer": {
+          "main": {
+            "tau": 0.2674,
+            "raw_rms": 0.009393,
+            "shrink_alpha": 0.7445,
+            "beta": 0.2555
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.019411,
+            "shrink_alpha": 0.6394,
+            "beta": 0.3606
+          }
+        },
+        "copula_dirichlet": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.015439,
+            "shrink_alpha": 0.8446,
+            "beta": 0.1554
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.018547,
+            "shrink_alpha": 0.6226,
+            "beta": 0.3774
+          }
+        },
+        "rule_miner_mi": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.011984,
+            "shrink_alpha": 0.7997,
+            "beta": 0.2003
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.007065,
+            "shrink_alpha": 0.0093,
+            "beta": 0.9907
+          }
+        },
+        "quantum_walk": {
+          "main": {
+            "tau": 0.2228,
+            "raw_rms": 0.011528,
+            "shrink_alpha": 0.7918,
+            "beta": 0.2082
+          },
+          "back": {
+            "tau": 0.5451,
+            "raw_rms": 0.030024,
+            "shrink_alpha": 0.7669,
+            "beta": 0.2331
+          }
+        },
+        "meihua_yishu": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.007173,
+            "shrink_alpha": 0.6654,
+            "beta": 0.3346
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.017252,
+            "shrink_alpha": 0.5942,
+            "beta": 0.4058
+          }
+        },
+        "cyber_mystic": {
+          "main": {
+            "tau": 1.0,
+            "raw_rms": 0.006821,
+            "shrink_alpha": 0.6481,
+            "beta": 0.3519
+          },
+          "back": {
+            "tau": 1.0,
+            "raw_rms": 0.019427,
+            "shrink_alpha": 0.6397,
+            "beta": 0.3603
+          }
+        }
+      }
+    },
+    "recommended_portfolio_params": {
+      "use_orthogonal": true,
+      "back_spread": true,
+      "diversity_weight": 0.9,
+      "unpopular_boost": 0.3,
+      "temperature": 1.8,
+      "prior_shrink_after_blend": 0.0,
+      "wheel_mode_recommended": "12码中5保3缩水(仅高预算复式玩家); 日常5注预算首选方式4(次模正交+后区分散+轻度防撞号)",
+      "back_spread_scheme": "disjoint_top10_pairs",
+      "unpopular_mode": "main_only_submodular_term_preserve_back_ranking"
+    },
+    "dev250_benchmarks": {
+      "weight_mechanisms": {
+        "A_朴素等权(校准后)": {
+          "prob": {
+            "log_loss": 0.422504,
+            "brier": 0.127446,
+            "pool_m": 1.64,
+            "pool_b": 0.704
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.4225,
+            "brier": 0.12745,
+            "avg_pool_main": 1.64,
+            "avg_pool_back": 0.704,
+            "s3100_win_rate": 28.8,
+            "s3100_roi": -82.4,
+            "s3100_best": "八等奖",
+            "mean_win_rate": 29.56,
+            "std_win_rate": 1.98,
+            "mean_roi": -75.78,
+            "std_roi": 3.95,
+            "avg_uniq_main": 24.37,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 74.7
+          },
+          "eff_n": 16.0,
+          "weights_pct": {
+            "monte_carlo": 6.25,
+            "hot_warm_cold": 6.25,
+            "omission_reversion": 6.25,
+            "bayesian_beta": 6.25,
+            "markov_chain": 6.25,
+            "bigdata_gbdt": 6.25,
+            "bvar_poisson": 6.25,
+            "seq_positional_nn": 6.25,
+            "ml_rolling": 6.25,
+            "cooccurrence_graph": 6.25,
+            "genetic_optimizer": 6.25,
+            "copula_dirichlet": 6.25,
+            "rule_miner_mi": 6.25,
+            "quantum_walk": 6.25,
+            "meihua_yishu": 6.25,
+            "cyber_mystic": 6.25
+          }
+        },
+        "B_SLSQP凸优化(l2=0.005)": {
+          "prob": {
+            "log_loss": 0.422363,
+            "brier": 0.12741,
+            "pool_m": 1.648,
+            "pool_b": 0.684
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.42236,
+            "brier": 0.12741,
+            "avg_pool_main": 1.648,
+            "avg_pool_back": 0.684,
+            "s3100_win_rate": 30.0,
+            "s3100_roi": -60.4,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 27.92,
+            "std_win_rate": 2.04,
+            "mean_roi": -77.92,
+            "std_roi": 6.76,
+            "avg_uniq_main": 24.37,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 75.1
+          },
+          "eff_n": 12.97,
+          "weights_pct": {
+            "monte_carlo": 5.36,
+            "hot_warm_cold": 4.98,
+            "omission_reversion": 5.32,
+            "bayesian_beta": 4.55,
+            "markov_chain": 5.77,
+            "bigdata_gbdt": 6.68,
+            "bvar_poisson": 2.06,
+            "seq_positional_nn": 5.2,
+            "ml_rolling": 12.56,
+            "cooccurrence_graph": 5.4,
+            "genetic_optimizer": 2.4,
+            "copula_dirichlet": 5.99,
+            "rule_miner_mi": 3.51,
+            "quantum_walk": 7.0,
+            "meihua_yishu": 11.78,
+            "cyber_mystic": 11.44
+          }
+        },
+        "C_去冗余+校准护栏": {
+          "prob": {
+            "log_loss": 0.422419,
+            "brier": 0.127424,
+            "pool_m": 1.632,
+            "pool_b": 0.684
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.42242,
+            "brier": 0.12742,
+            "avg_pool_main": 1.632,
+            "avg_pool_back": 0.684,
+            "s3100_win_rate": 26.8,
+            "s3100_roi": -83.8,
+            "s3100_best": "八等奖",
+            "mean_win_rate": 27.88,
+            "std_win_rate": 1.75,
+            "mean_roi": -78.1,
+            "std_roi": 4.81,
+            "avg_uniq_main": 24.37,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 75.3
+          },
+          "eff_n": 12.95,
+          "weights_pct": {
+            "monte_carlo": 2.56,
+            "hot_warm_cold": 4.99,
+            "omission_reversion": 6.87,
+            "bayesian_beta": 2.87,
+            "markov_chain": 5.81,
+            "bigdata_gbdt": 9.59,
+            "bvar_poisson": 5.78,
+            "seq_positional_nn": 8.84,
+            "ml_rolling": 15.07,
+            "cooccurrence_graph": 5.53,
+            "genetic_optimizer": 3.07,
+            "copula_dirichlet": 3.39,
+            "rule_miner_mi": 5.22,
+            "quantum_walk": 5.91,
+            "meihua_yishu": 8.28,
+            "cyber_mystic": 6.22
+          }
+        },
+        "D_在线Hedge动态": {
+          "prob": {
+            "log_loss": 0.422507,
+            "brier": 0.127446,
+            "pool_m": 1.624,
+            "pool_b": 0.664
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.42251,
+            "brier": 0.12745,
+            "avg_pool_main": 1.624,
+            "avg_pool_back": 0.664,
+            "s3100_win_rate": 30.8,
+            "s3100_roi": -55.8,
+            "s3100_best": "五等奖",
+            "mean_win_rate": 28.28,
+            "std_win_rate": 2.21,
+            "mean_roi": -72.42,
+            "std_roi": 8.4,
+            "avg_uniq_main": 24.36,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 75.0
+          },
+          "eff_n": 14.94,
+          "weights_pct": {
+            "monte_carlo": 5.46,
+            "hot_warm_cold": 5.89,
+            "omission_reversion": 5.93,
+            "bayesian_beta": 4.99,
+            "markov_chain": 5.37,
+            "bigdata_gbdt": 5.7,
+            "bvar_poisson": 5.59,
+            "seq_positional_nn": 5.65,
+            "ml_rolling": 10.7,
+            "cooccurrence_graph": 6.11,
+            "genetic_optimizer": 4.47,
+            "copula_dirichlet": 5.29,
+            "rule_miner_mi": 4.85,
+            "quantum_walk": 6.19,
+            "meihua_yishu": 9.25,
+            "cyber_mystic": 8.57
+          }
+        },
+        "REC_推荐最优融合": {
+          "prob": {
+            "log_loss": 0.4224,
+            "brier": 0.127419,
+            "pool_m": 1.664,
+            "pool_b": 0.676
+          },
+          "eval_ortho075": {
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "log_loss": 0.4224,
+            "brier": 0.12742,
+            "avg_pool_main": 1.664,
+            "avg_pool_back": 0.676,
+            "s3100_win_rate": 27.2,
+            "s3100_roi": -70.2,
+            "s3100_best": "六等奖",
+            "mean_win_rate": 28.64,
+            "std_win_rate": 1.95,
+            "mean_roi": -75.78,
+            "std_roi": 5.8,
+            "avg_uniq_main": 24.37,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 75.2
+          },
+          "eff_n": 13.34,
+          "weights_pct": {
+            "monte_carlo": 3.4,
+            "hot_warm_cold": 4.99,
+            "omission_reversion": 6.41,
+            "bayesian_beta": 3.37,
+            "markov_chain": 5.8,
+            "bigdata_gbdt": 8.72,
+            "bvar_poisson": 4.67,
+            "seq_positional_nn": 7.75,
+            "ml_rolling": 14.31,
+            "cooccurrence_graph": 5.49,
+            "genetic_optimizer": 2.87,
+            "copula_dirichlet": 4.17,
+            "rule_miner_mi": 4.71,
+            "quantum_walk": 6.24,
+            "meihua_yishu": 9.33,
+            "cyber_mystic": 7.79
+          }
+        }
+      },
+      "ablation_5_modes": {
+        "方式1_普通概率抽样(无正交无后散)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 26.0,
+          "s3100_roi": -68.0,
+          "s3100_best": "六等奖",
+          "mean_win_rate": 26.92,
+          "std_win_rate": 1.91,
+          "mean_roi": -74.3,
+          "std_roi": 4.68,
+          "avg_uniq_main": 18.6,
+          "avg_uniq_back": 7.1,
+          "avg_unpopular": 75.8
+        },
+        "方式2_仅后区蓝球最优分散": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 23.6,
+          "s3100_roi": -83.2,
+          "s3100_best": "八等奖",
+          "mean_win_rate": 25.0,
+          "std_win_rate": 1.43,
+          "mean_roi": -80.5,
+          "std_roi": 2.89,
+          "avg_uniq_main": 18.62,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 75.2
+        },
+        "方式3a_次模正交+后区分散(div=0.50)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 27.2,
+          "s3100_roi": -70.6,
+          "s3100_best": "六等奖",
+          "mean_win_rate": 28.52,
+          "std_win_rate": 1.93,
+          "mean_roi": -75.88,
+          "std_roi": 5.81,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 75.2
+        },
+        "方式3b_次模正交+后区分散(div=0.75)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 27.2,
+          "s3100_roi": -70.6,
+          "s3100_best": "六等奖",
+          "mean_win_rate": 28.48,
+          "std_win_rate": 1.87,
+          "mean_roi": -75.92,
+          "std_roi": 5.81,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 75.2
+        },
+        "方式3c_次模正交+后区分散(div=0.90)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 26.8,
+          "s3100_roi": -70.8,
+          "s3100_best": "六等奖",
+          "mean_win_rate": 28.32,
+          "std_win_rate": 2.03,
+          "mean_roi": -76.02,
+          "std_roi": 5.73,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 75.2
+        },
+        "方式4a_正交+防撞号联合(div=0.75,boost=0.3)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 26.8,
+          "s3100_roi": -81.6,
+          "s3100_best": "八等奖",
+          "mean_win_rate": 28.24,
+          "std_win_rate": 2.21,
+          "mean_roi": -77.16,
+          "std_roi": 4.69,
+          "avg_uniq_main": 24.5,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 85.6
+        },
+        "方式4b_正交+防撞号联合(div=0.75,boost=0.6)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 27.6,
+          "s3100_roi": -81.6,
+          "s3100_best": "八等奖",
+          "mean_win_rate": 29.0,
+          "std_win_rate": 2.03,
+          "mean_roi": -78.66,
+          "std_roi": 3.67,
+          "avg_uniq_main": 24.45,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 86.5
+        },
+        "方式4c_正交+防撞号联合(div=0.90,boost=0.3)": {
+          "tickets_per_draw": 5,
+          "cost_per_draw": 10,
+          "log_loss": 0.4224,
+          "brier": 0.12742,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "s3100_win_rate": 26.8,
+          "s3100_roi": -81.6,
+          "s3100_best": "八等奖",
+          "mean_win_rate": 28.48,
+          "std_win_rate": 2.28,
+          "mean_roi": -76.94,
+          "std_roi": 4.72,
+          "avg_uniq_main": 24.5,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 85.5
+        }
+      },
+      "wheel_analysis": {
+        "pool_hit_dist": {
+          "0": 33,
+          "1": 88,
+          "2": 71,
+          "3": 47,
+          "4": 11,
+          "5": 0
+        },
+        "pool_hit_dist_theo": {
+          "0": 25.91,
+          "1": 81.83,
+          "2": 90.01,
+          "3": 42.86,
+          "4": 8.77,
+          "5": 0.61
+        },
+        "back_hit_dist": {
+          "0": 106,
+          "1": 119,
+          "2": 25
+        },
+        "hit_4plus_count": 11,
+        "hit_4plus_pct": 4.4,
+        "hit_5plus_count": 0,
+        "hit_6_count": 0,
+        "wheel_variants": {
+          "full_g4": {
+            "guarantee": "中5保4",
+            "coverage_rate": 100.0,
+            "tickets_per_draw": 43,
+            "cost_per_draw": 86,
+            "total_cost": 21500,
+            "total_prize": 6235,
+            "roi_pct": -71.0,
+            "win_draws": 111,
+            "win_rate_pct": 44.4,
+            "best_prize": "五等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 4.0,
+            "avg_unpopular": 72.4,
+            "avg_pool_main": 1.66,
+            "avg_pool_back": 0.676,
+            "log_loss": 0.4224,
+            "saved_vs_full_combo_pct": 99.1
+          },
+          "top5_g4": {
+            "guarantee": "中5保4",
+            "coverage_rate": null,
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "total_cost": 2500,
+            "total_prize": 695,
+            "roi_pct": -72.2,
+            "win_draws": 58,
+            "win_rate_pct": 23.2,
+            "best_prize": "六等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 72.4,
+            "avg_pool_main": 1.66,
+            "avg_pool_back": 0.676,
+            "log_loss": 0.4224,
+            "saved_vs_full_combo_pct": 99.1
+          },
+          "full_g3": {
+            "guarantee": "中5保3",
+            "coverage_rate": 100.0,
+            "tickets_per_draw": 6,
+            "cost_per_draw": 12,
+            "total_cost": 3000,
+            "total_prize": 510,
+            "roi_pct": -83.0,
+            "win_draws": 64,
+            "win_rate_pct": 25.6,
+            "best_prize": "八等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 4.0,
+            "avg_unpopular": 72.0,
+            "avg_pool_main": 1.66,
+            "avg_pool_back": 0.676,
+            "log_loss": 0.4224,
+            "saved_vs_full_combo_pct": 99.9
+          },
+          "top5_g3": {
+            "guarantee": "中5保3",
+            "coverage_rate": null,
+            "tickets_per_draw": 5,
+            "cost_per_draw": 10,
+            "total_cost": 2500,
+            "total_prize": 620,
+            "roi_pct": -75.2,
+            "win_draws": 61,
+            "win_rate_pct": 24.4,
+            "best_prize": "六等奖",
+            "avg_uniq_main": 12.0,
+            "avg_uniq_back": 6.0,
+            "avg_unpopular": 72.4,
+            "avg_pool_main": 1.66,
+            "avg_pool_back": 0.676,
+            "log_loss": 0.4224,
+            "saved_vs_full_combo_pct": 99.9
+          }
+        }
+      },
+      "ablation_5_modes_v3": {
+        "方式1_普通概率抽样(无正交无后散)": {
+          "mean_win_rate": 26.92,
+          "std_win_rate": 1.91,
+          "s3100_win_rate": 26.0,
+          "mean_roi": -74.3,
+          "std_roi": 4.68,
+          "s3100_roi": -68.0,
+          "avg_uniq_main": 18.6,
+          "avg_uniq_back": 7.1,
+          "avg_unpopular": 75.8,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式2_原版后区分散(Top-6=6球)": {
+          "mean_win_rate": 25.0,
+          "std_win_rate": 1.43,
+          "s3100_win_rate": 23.6,
+          "mean_roi": -80.5,
+          "std_roi": 2.89,
+          "s3100_roi": -83.2,
+          "avg_uniq_main": 18.62,
+          "avg_uniq_back": 6.0,
+          "avg_unpopular": 75.2,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式2*_升级后区分散(Disjoint Top-10)": {
+          "mean_win_rate": 27.48,
+          "std_win_rate": 1.87,
+          "s3100_win_rate": 24.4,
+          "mean_roi": -79.3,
+          "std_roi": 5.57,
+          "s3100_roi": -84.6,
+          "avg_uniq_main": 18.62,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 75.6,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式2*_升级后区分散(高低互补Top-10)": {
+          "mean_win_rate": 29.28,
+          "std_win_rate": 2.74,
+          "s3100_win_rate": 30.4,
+          "mean_roi": -77.3,
+          "std_roi": 8.41,
+          "s3100_roi": -82.0,
+          "avg_uniq_main": 18.62,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 75.6,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式2*_升级后区分散(Top-8补强)": {
+          "mean_win_rate": 26.36,
+          "std_win_rate": 1.91,
+          "s3100_win_rate": 24.4,
+          "mean_roi": -78.52,
+          "std_roi": 4.86,
+          "s3100_roi": -85.4,
+          "avg_uniq_main": 18.62,
+          "avg_uniq_back": 8.0,
+          "avg_unpopular": 75.3,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式3a_次模正交+Top10后散(div=0.50)": {
+          "mean_win_rate": 30.36,
+          "std_win_rate": 2.3,
+          "s3100_win_rate": 26.4,
+          "mean_roi": -77.06,
+          "std_roi": 6.09,
+          "s3100_roi": -63.8,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 75.7,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式3b_次模正交+Top10后散(div=0.75)": {
+          "mean_win_rate": 30.44,
+          "std_win_rate": 2.25,
+          "s3100_win_rate": 26.8,
+          "mean_roi": -77.04,
+          "std_roi": 6.16,
+          "s3100_roi": -63.6,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 75.7,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式3c_次模正交+Top10后散(div=0.90)": {
+          "mean_win_rate": 30.28,
+          "std_win_rate": 2.24,
+          "s3100_win_rate": 26.8,
+          "mean_roi": -77.16,
+          "std_roi": 6.18,
+          "s3100_roi": -63.6,
+          "avg_uniq_main": 24.37,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 75.7,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式4a_正交+防撞联合(div=0.75,boost=0.3)": {
+          "mean_win_rate": 31.08,
+          "std_win_rate": 3.4,
+          "s3100_win_rate": 31.2,
+          "mean_roi": -76.4,
+          "std_roi": 7.59,
+          "s3100_roi": -67.6,
+          "avg_uniq_main": 24.56,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 86.6,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式4b_正交+防撞联合(div=0.75,boost=0.6)": {
+          "mean_win_rate": 30.56,
+          "std_win_rate": 2.99,
+          "s3100_win_rate": 30.0,
+          "mean_roi": -76.46,
+          "std_roi": 6.29,
+          "s3100_roi": -80.0,
+          "avg_uniq_main": 24.53,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 87.1,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        },
+        "方式4c_正交+防撞联合(div=0.90,boost=0.3)": {
+          "mean_win_rate": 31.24,
+          "std_win_rate": 3.87,
+          "s3100_win_rate": 30.8,
+          "mean_roi": -76.2,
+          "std_roi": 7.56,
+          "s3100_roi": -67.6,
+          "avg_uniq_main": 24.55,
+          "avg_uniq_back": 10.0,
+          "avg_unpopular": 86.5,
+          "avg_pool_main": 1.66,
+          "avg_pool_back": 0.676,
+          "log_loss": 0.4224
+        }
+      }
+    }
+  }
+}
