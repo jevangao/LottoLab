@@ -1,0 +1,66 @@
+name: Auto Pick & Feishu Push
+
+on:
+  schedule:
+    # 北京时间 18:00（UTC 10:00）每天检查，脚本自动判断当天是否开奖（二四日双色球 / 一三六大乐透）
+    - cron: "0 10 * * *"
+    # 北京时间 22:30（UTC 14:30）开奖后自动结算对账
+    - cron: "30 14 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "运行模式 (pick / settle / check)"
+        required: true
+        default: "pick"
+        type: choice
+        options: [pick, settle, check]
+      lottery:
+        description: "彩种 (auto / ssq / dlt / all)"
+        required: true
+        default: "auto"
+        type: choice
+        options: [auto, ssq, dlt, all]
+
+permissions:
+  contents: write
+
+jobs:
+  run-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute LottoLab daily job
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m backend.daily_job --mode "${{ inputs.mode }}" --lottery "${{ inputs.lottery }}"
+          elif [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then
+            python -m backend.daily_job --mode settle --lottery auto
+          else
+            python -m backend.daily_job --mode pick --lottery auto
+          fi
+
+      - name: Commit updated ledger if changed
+        run: |
+          if [ -f ledger/picks.json ] && [ -n "$(git status --porcelain ledger/picks.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ledger/picks.json
+            git commit -m "chore(ledger): 自动更新期前锁定与开奖对账记录"
+            git push
+          else
+            echo "No ledger changes to commit."
+          fi
