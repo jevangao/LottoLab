@@ -338,16 +338,21 @@ def save_evolution_generation(rec: Dict[str, Any]) -> int:
 
 
 def list_evolution_generations(lottery: str, limit: int = 50) -> List[Dict[str, Any]]:
-    with get_conn() as conn:
-        rows = conn.execute(
-            """
-            SELECT * FROM evolution_generations
-            WHERE lottery = ?
-            ORDER BY generation ASC, id ASC
-            LIMIT ?
-            """,
-            (lottery, limit),
-        ).fetchall()
+    if not DB_PATH.exists():
+        return []
+    try:
+        with get_conn() as conn:
+            rows = conn.execute(
+                """
+                SELECT * FROM evolution_generations
+                WHERE lottery = ?
+                ORDER BY generation ASC, id ASC
+                LIMIT ?
+                """,
+                (lottery, limit),
+            ).fetchall()
+    except sqlite3.OperationalError:
+        return []
     return [
         {
             "id": r["id"],
@@ -375,17 +380,22 @@ def list_evolution_generations(lottery: str, limit: int = 50) -> List[Dict[str, 
 
 def get_active_champion_genome(lottery: str) -> Optional[Dict[str, Any]]:
     """读取最近一次通过防过拟合守门员晋升的现役冠军基因"""
-    with get_conn() as conn:
-        row = conn.execute(
-            """
-            SELECT generation, genome_json, oos_roi, oos_win_rate, oos_pool_hits
-            FROM evolution_generations
-            WHERE lottery = ? AND promoted = 1
-            ORDER BY generation DESC, id DESC
-            LIMIT 1
-            """,
-            (lottery,),
-        ).fetchone()
+    if not DB_PATH.exists():
+        return None
+    try:
+        with get_conn() as conn:
+            row = conn.execute(
+                """
+                SELECT generation, genome_json, oos_roi, oos_win_rate, oos_pool_hits
+                FROM evolution_generations
+                WHERE lottery = ? AND promoted = 1
+                ORDER BY generation DESC, id DESC
+                LIMIT 1
+                """,
+                (lottery,),
+            ).fetchone()
+    except sqlite3.OperationalError:
+        return None
     if not row:
         return None
     return {
